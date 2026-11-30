@@ -48,6 +48,10 @@
           fill="${fuerte}" text-anchor="middle" opacity=".85">${letra}</text></svg>`;
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     },
+    // Agotado = marcado como agotado o sin unidades
+    agotado(p) {
+      return p.disponible === false || (p.existencias != null && p.existencias <= 0);
+    },
     hace(fecha) {
       const s = Math.max(0, (Date.now() - new Date(fecha).getTime()) / 1000);
       if (s < 60) return "hace un momento";
@@ -101,7 +105,8 @@
       },
       async guardarProducto(p) {
         const datos = { nombre: p.nombre, descripcion: p.descripcion, precio: p.precio,
-          categoria: p.categoria, imagen_url: p.imagen_url, visible: p.visible, orden: p.orden };
+          categoria: p.categoria, imagen_url: p.imagen_url, visible: p.visible, orden: p.orden,
+          disponible: p.disponible !== false, existencias: p.existencias == null ? null : p.existencias };
         const r = p.id ? await sb.from("productos").update(datos).eq("id", p.id)
                        : await sb.from("productos").insert(datos);
         error(r.error);
@@ -143,7 +148,9 @@
       if (!d) {
         d = { sigProducto: EJEMPLO.length + 1, sigPedido: 1001, pedidos: [],
           productos: EJEMPLO.map((x, i) => ({ id: i + 1, nombre: x[0], descripcion: x[1], precio: x[2],
-            categoria: x[3], imagen_url: "", visible: true, orden: i + 1 })) };
+            categoria: x[3], imagen_url: "", visible: true, orden: i + 1,
+            // Ejemplos: el cheesecake tiene 3 unidades y los alfajores están agotados
+            disponible: i !== 6, existencias: i === 2 ? 3 : null })) };
       }
       return d;
     }
@@ -168,7 +175,10 @@
         let total = 0;
         const items = p.items.map((i) => {
           const prod = d.productos.find((x) => x.id === i.id && x.visible);
-          if (!prod) throw new Error("Un producto ya no está disponible");
+          if (!prod || util.agotado(prod)) throw new Error("Un producto ya no está disponible");
+          if (prod.existencias != null && prod.existencias < i.cantidad)
+            throw new Error("Solo quedan " + prod.existencias + " de \"" + prod.nombre + "\"");
+          if (prod.existencias != null) prod.existencias -= i.cantidad;
           total += prod.precio * i.cantidad;
           return { id: prod.id, nombre: prod.nombre, precio: prod.precio, cantidad: i.cantidad };
         });
@@ -195,7 +205,15 @@
       async actualizarPedido(id, cambios) {
         const d = leer();
         const p = d.pedidos.find((x) => x.id === id);
-        if (p) Object.assign(p, cambios);
+        if (!p) return;
+        // Igual que en Supabase: cancelar devuelve las unidades al inventario
+        const signo = cambios.estado === "cancelado" && p.estado !== "cancelado" ? 1
+          : cambios.estado && cambios.estado !== "cancelado" && p.estado === "cancelado" ? -1 : 0;
+        if (signo) p.items.forEach((i) => {
+          const prod = d.productos.find((x) => x.id === i.id);
+          if (prod && prod.existencias != null) prod.existencias = Math.max(0, prod.existencias + signo * i.cantidad);
+        });
+        Object.assign(p, cambios);
         guardar(d);
       },
       async guardarProducto(p) {

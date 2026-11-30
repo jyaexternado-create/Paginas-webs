@@ -28,6 +28,8 @@
   .producto h3 { font-size: 18px; }
   .producto p { margin: 0; color: var(--suave); font-size: 14px; flex: 1; }
   .producto .pie { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; gap: 8px; }
+  .producto.agotado img { filter: grayscale(.7); opacity: .7; }
+  .marca-stock { font-size: 12px; font-weight: 700; color: var(--peligro); }
   .precio { font-weight: 800; font-size: 19px; color: var(--acento); }
   .boton-carrito { position: relative; background: rgba(255,255,255,.12); color: #fff; }
   .contador { position: absolute; top: -6px; right: -6px; background: var(--acento); color: #fff; border-radius: 999px; min-width: 22px; height: 22px; font-size: 12px; display: grid; place-items: center; padding: 0 6px; }
@@ -195,14 +197,16 @@
       (categoria === "Todos" || (p.categoria || "General") === categoria) &&
       (!q || (p.nombre + " " + p.descripcion).toLowerCase().includes(q)));
     $("rejilla").innerHTML = lista.length ? lista.map((p) => `
-      <article class="producto">
+      <article class="producto${U.agotado(p) ? " agotado" : ""}">
         <img src="${U.esc(imagen(p))}" alt="${U.esc(p.nombre)}" loading="lazy">
         <div class="cuerpo">
           <span class="cat">${U.esc(p.categoria)}</span>
           <h3>${U.esc(p.nombre)}</h3>
           <p>${U.esc(p.descripcion)}</p>
+          ${!U.agotado(p) && p.existencias != null && p.existencias <= 5 ? `<span class="marca-stock">¡Quedan ${p.existencias}!</span>` : ""}
           <div class="pie"><span class="precio">${U.pesos(p.precio)}</span>
-            <button class="boton acento peque" data-comprar="${p.id}">Comprar</button></div>
+            ${U.agotado(p) ? `<button class="boton claro peque" disabled>Agotado</button>`
+              : `<button class="boton acento peque" data-comprar="${p.id}">Comprar</button>`}</div>
         </div>
       </article>`).join("") : `<p class="vacio">No encontramos productos con esa búsqueda.</p>`;
   }
@@ -226,9 +230,15 @@
     return carrito.map((i) => ({ ...i, p: productos.find((p) => p.id === i.id) })).filter((x) => x.p);
   }
   function total() { return lineas().reduce((s, x) => s + x.p.precio * x.cantidad, 0); }
+  // Máximo que se puede pedir de un producto (99 o las unidades que queden)
+  function tope(id) {
+    const p = productos.find((x) => x.id === id);
+    return p && p.existencias != null ? Math.min(99, p.existencias) : 99;
+  }
   function agregar(id) {
     const i = carrito.find((x) => x.id === id);
-    if (i) i.cantidad = Math.min(99, i.cantidad + 1); else carrito.push({ id, cantidad: 1 });
+    if (i && i.cantidad >= tope(id)) aviso("No hay más unidades disponibles de este producto.");
+    if (i) i.cantidad = Math.min(tope(id), i.cantidad + 1); else carrito.push({ id, cantidad: 1 });
     guardarCarrito(); pintarCarrito(); abrir("modalCarrito");
   }
   function pintarCarrito() {
@@ -250,7 +260,7 @@
     const id = Number((mas || menos).dataset[mas ? "mas" : "menos"]);
     const i = carrito.find((x) => x.id === id); if (!i) return;
     i.cantidad += mas ? 1 : -1;
-    if (i.cantidad > 99) i.cantidad = 99;
+    if (i.cantidad > tope(id)) { i.cantidad = tope(id); aviso("No hay más unidades disponibles de este producto."); }
     if (i.cantidad < 1) carrito = carrito.filter((x) => x.id !== id);
     guardarCarrito(); pintarCarrito();
   });
@@ -300,7 +310,7 @@
       carrito = []; guardarCarrito(); $("fNotas").value = "";
     } catch (err) {
       $("errorOrden").textContent = "No se pudo enviar el pedido: " + err.message;
-      if (/disponible/.test(err.message)) cargar();
+      if (/disponible|quedan/i.test(err.message)) { await cargar(); pintarCarrito(); }
     } finally {
       boton.disabled = false; boton.textContent = "Enviar pedido";
     }
@@ -331,7 +341,8 @@
   async function cargar() {
     try {
       productos = await D.productos(false);
-      carrito = carrito.filter((i) => productos.some((p) => p.id === i.id));
+      carrito = carrito.filter((i) => productos.some((p) => p.id === i.id && !U.agotado(p)));
+      carrito.forEach((i) => { i.cantidad = Math.min(i.cantidad, tope(i.id)); });
       guardarCarrito(); pintarCategorias(); pintarProductos();
     } catch (err) {
       $("rejilla").innerHTML = `<p class="vacio">No se pudieron cargar los productos. ${U.esc(err.message)}</p>`;

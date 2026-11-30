@@ -17,8 +17,14 @@ create table if not exists public.productos (
   imagen_url  text    not null default '',
   visible     boolean not null default true,
   orden       integer not null default 0,
+  disponible  boolean not null default true,   -- false = "Agotado" (se ve pero no se vende)
+  existencias integer check (existencias >= 0), -- vacío = sin límite de unidades
   creado_en   timestamptz not null default now()
 );
+
+-- Si la base ya existía de una versión anterior, agrega las columnas nuevas
+alter table public.productos add column if not exists disponible boolean not null default true;
+alter table public.productos add column if not exists existencias integer check (existencias >= 0);
 
 -- 2. PEDIDOS ---------------------------------------------------------
 create table if not exists public.pedidos (
@@ -118,9 +124,17 @@ begin
       raise exception 'Cantidad inválida';
     end if;
     select * into v_prod from public.productos
-      where id = (v_item ->> 'id')::bigint and visible;
-    if not found then
+      where id = (v_item ->> 'id')::bigint and visible
+      for update;  -- evita vender la misma última unidad dos veces
+    if not found or not v_prod.disponible
+       or (v_prod.existencias is not null and v_prod.existencias = 0) then
       raise exception 'Un producto ya no está disponible';
+    end if;
+    if v_prod.existencias is not null and v_prod.existencias < v_cant then
+      raise exception 'Solo quedan % de "%"', v_prod.existencias, v_prod.nombre;
+    end if;
+    if v_prod.existencias is not null then
+      update public.productos set existencias = existencias - v_cant where id = v_prod.id;
     end if;
     v_total := v_total + v_prod.precio * v_cant;
     v_items := v_items || jsonb_build_object(
@@ -140,6 +154,32 @@ $$;
 
 revoke all on function public.crear_pedido(text, text, text, text, text, text, jsonb) from public;
 grant execute on function public.crear_pedido(text, text, text, text, text, text, jsonb) to anon, authenticated;
+
+-- Si el vendedor cancela un pedido, las unidades vuelven al inventario
+-- (y si lo reactiva, se vuelven a descontar).
+create or replace function public.devolver_existencias()
+returns trigger language plpgsql security definer set search_path = public
+as $$
+declare
+  v_signo integer;
+  v_item  jsonb;
+begin
+  if new.estado = 'cancelado' and old.estado <> 'cancelado' then v_signo := 1;
+  elsif old.estado = 'cancelado' and new.estado <> 'cancelado' then v_signo := -1;
+  else return new;
+  end if;
+  for v_item in select value from jsonb_array_elements(new.items) loop
+    update public.productos
+      set existencias = greatest(0, existencias + v_signo * (v_item ->> 'cantidad')::integer)
+      where id = (v_item ->> 'id')::bigint and existencias is not null;
+  end loop;
+  return new;
+end;
+$$;
+
+drop trigger if exists pedidos_existencias on public.pedidos;
+create trigger pedidos_existencias after update of estado on public.pedidos
+  for each row execute function public.devolver_existencias();
 
 -- Avisos en vivo al panel cuando entra un pedido
 do $$

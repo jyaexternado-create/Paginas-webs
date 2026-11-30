@@ -67,7 +67,11 @@ Se hace **una vez por cada cliente**, idealmente con una cuenta o correo del neg
 - Cambiar el estado de cada pedido y marcar **Pagado** cuando llegue el comprobante.
 - **WhatsApp al cliente** abre un mensaje ya escrito según el estado del pedido.
 - **Imprimir** saca la orden para la cocina o el taller.
-- **Ocultar** un producto agotado en vez de borrarlo.
+- **Agregar productos con foto, sin código:** pestaña **Productos → + Nuevo producto**. Se escribe nombre, precio y categoría, y en **Foto** se sube la imagen desde el celular o el computador. Con **Editar** se cambia precio, foto o descripción cuando se quiera.
+- **Disponibilidad:**
+  - **Agotado** / **Hay de nuevo**: el producto se sigue viendo en la tienda pero no se puede comprar.
+  - **Unidades disponibles** (en Editar): si se llena, cada pedido descuenta lo vendido y en 0 sale como agotado solo. La tienda avisa "¡Quedan 3!" cuando quedan 5 o menos. Si un pedido se cancela, las unidades vuelven. Vacío = sin límite (para lo que se hace por encargo).
+  - **Ocultar**: el producto deja de verse del todo.
 
 ## Cosas para tener en cuenta
 
@@ -75,4 +79,3 @@ Se hace **una vez por cada cliente**, idealmente con una cuenta o correo del neg
 - **Precios seguros:** el total lo calcula la base de datos con los precios guardados, así que nadie puede cambiar el precio desde su navegador.
 - **Privacidad:** los compradores no pueden ver pedidos de otros; solo el vendedor autorizado.
 - **Datos personales (Ley 1581 de 2012):** la tienda recoge nombre, celular y dirección. El negocio debe tener su política de tratamiento de datos publicada y enlazada (se puede adaptar la de JSA Ztudio).
-- La tienda no controla inventario: si algo se agota, se oculta desde el panel.

@@ -156,6 +156,10 @@
         <div class="campo"><label for="pOrden">Orden en la tienda</label><input type="number" id="pOrden" min="0" step="1"><small>Los números menores salen primero.</small></div>
         <div class="campo"><label>Visible</label><label class="pagado"><input type="checkbox" id="pVisible"> Mostrar en la tienda</label></div>
       </div>
+      <div class="dos">
+        <div class="campo"><label for="pExistencias">Unidades disponibles</label><input type="number" id="pExistencias" min="0" step="1" inputmode="numeric" placeholder="Sin límite"><small>Déjalo vacío si lo haces por encargo. Cada pedido descuenta unidades; en 0 sale como agotado.</small></div>
+        <div class="campo"><label>Disponibilidad</label><label class="pagado"><input type="checkbox" id="pDisponible"> Disponible para la venta</label><small>Desmárcalo para mostrarlo como "Agotado".</small></div>
+      </div>
       <p class="error" id="errorProducto" role="alert"></p>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="boton acento" type="submit" id="guardarProducto">Guardar</button>
@@ -307,6 +311,7 @@
     Object.assign(p, cambios); recientes.delete(id);
     try {
       await D.actualizarPedido(id, cambios);
+      if (cambios.estado) cargarProductos();  // cancelar devuelve unidades
       aviso("Pedido #" + id + ": " + (cambios.estado ? nombreEstado[cambios.estado] : cambios.pagado ? "marcado como pagado" : "marcado como no pagado"));
     } catch (err) { Object.assign(p, antes); aviso("No se guardó el cambio: " + err.message); }
     pintarPedidos();
@@ -349,7 +354,7 @@
     if (pedidos.some((x) => x.id === p.id)) return;
     pedidos.unshift(p); recientes.add(p.id);
     if (filtro !== "todos" && filtro !== "activos" && filtro !== "nuevo") filtro = "activos";
-    pintarPedidos(); timbre();
+    pintarPedidos(); timbre(); cargarProductos();
     aviso("🛎️ Nuevo pedido #" + p.id + " de " + p.cliente_nombre + " por " + U.pesos(p.total));
   }
 
@@ -360,9 +365,11 @@
       <div class="fila-producto${p.visible ? "" : " escondido"}" data-id="${p.id}">
         <img src="${U.esc(p.imagen_url || U.imagenRelleno(p.nombre, p.categoria))}" alt="">
         <div><div class="nombre">${U.esc(p.nombre)}${p.visible ? "" : " · <i>oculto</i>"}</div>
-          <div class="detalle">${U.pesos(p.precio)} · ${U.esc(p.categoria)}</div></div>
+          <div class="detalle">${U.pesos(p.precio)} · ${U.esc(p.categoria)} ·
+            ${U.agotado(p) ? `<b style="color:var(--peligro)">Agotado</b>` : p.existencias != null ? p.existencias + " unidades" : "Sin límite"}</div></div>
         <div class="botones">
           <button class="boton claro peque" data-accion="editar">Editar</button>
+          <button class="boton claro peque" data-accion="agotado">${U.agotado(p) ? "Hay de nuevo" : "Agotado"}</button>
           <button class="boton claro peque" data-accion="visible">${p.visible ? "Ocultar" : "Mostrar"}</button>
           <button class="boton claro peque" data-accion="borrar">Borrar</button>
         </div>
@@ -384,6 +391,8 @@
     $("pImagen").value = p && !String(p.imagen_url).startsWith("data:") ? p.imagen_url : "";
     $("pOrden").value = p ? p.orden : (productos.reduce((m, x) => Math.max(m, x.orden), 0) + 1);
     $("pVisible").checked = p ? p.visible : true;
+    $("pDisponible").checked = p ? p.disponible !== false : true;
+    $("pExistencias").value = p && p.existencias != null ? p.existencias : "";
     $("pFoto").value = "";
     mostrarVista(p && p.imagen_url);
     $("errorProducto").textContent = "";
@@ -413,7 +422,9 @@
       await D.guardarProducto({
         id: editando ? editando.id : null, nombre, precio,
         descripcion: $("pDescripcion").value.trim(), categoria: $("pCategoria").value.trim() || "General",
-        imagen_url: imagen, visible: $("pVisible").checked, orden: Math.round(Number($("pOrden").value) || 0)
+        imagen_url: imagen, visible: $("pVisible").checked, orden: Math.round(Number($("pOrden").value) || 0),
+        disponible: $("pDisponible").checked,
+        existencias: $("pExistencias").value === "" ? null : Math.max(0, Math.round(Number($("pExistencias").value) || 0))
       });
       cerrar("modalProducto"); aviso("Producto guardado"); cargarProductos();
     } catch (err) { $("errorProducto").textContent = "No se pudo guardar: " + err.message; }
@@ -426,6 +437,16 @@
     if (!p) return;
     try {
       if (b.dataset.accion === "editar") return editarProducto(p);
+      if (b.dataset.accion === "agotado") {
+        if (U.agotado(p)) {
+          // Volver a vender: si tenía 0 unidades, pasa a "sin límite" (se puede cambiar en Editar)
+          await D.guardarProducto({ ...p, disponible: true, existencias: p.existencias === 0 ? null : p.existencias });
+          aviso("\"" + p.nombre + "\" está disponible otra vez");
+        } else {
+          await D.guardarProducto({ ...p, disponible: false });
+          aviso("\"" + p.nombre + "\" se muestra como agotado");
+        }
+      }
       if (b.dataset.accion === "visible") {
         await D.guardarProducto({ ...p, visible: !p.visible });
         aviso(p.visible ? "Producto oculto de la tienda" : "Producto visible en la tienda");
