@@ -13,3 +13,11 @@ Funciones: copiar texto, descargar en Word (.doc) e imprimir o guardar como PDF.
 Es una sola página HTML sin dependencias: basta con abrir `generador-documentos/index.html` o publicarla con GitHub Pages.
 
 > Aviso: es una herramienta de redacción con modelos generales; no reemplaza la asesoría de un abogado.
+
+## Tienda con pedidos (`tienda/`)
+
+Plantilla de tienda en línea para ofrecer a clientes de la agencia: catálogo, carrito, orden de compra (nombre, celular, dirección y método de pago) y panel del vendedor con usuario y contraseña, donde los pedidos aparecen al instante y se les cambia el estado (nuevo, en producción, enviado, entregado). No cobra en línea: según el método de pago muestra las instrucciones y manda el pedido al WhatsApp del vendedor.
+
+- Se personaliza por cliente cambiando solo `tienda/config.js`.
+- Sin claves funciona en modo demostración (ideal para mostrarla). Con Supabase (gratis) guarda los pedidos de verdad.
+- Guía paso a paso: [`tienda/GUIA.md`](tienda/GUIA.md).

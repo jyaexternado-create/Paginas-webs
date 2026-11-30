@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tienda</title>
+<meta name="description" content="Haz tu pedido en línea y paga por Nequi, transferencia o contraentrega.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+<style>
+  .portada { padding: 40px 0 24px; }
+  .portada h1 { font-size: clamp(30px, 6vw, 48px); font-weight: 800; letter-spacing: -.02em; }
+  .portada p { color: var(--suave); margin: 10px 0 0; max-width: 620px; }
+  .herramientas { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 8px 0 20px; }
+  .herramientas input { max-width: 280px; border-radius: 999px; }
+  .categorias { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; flex: 1; min-width: 0; }
+  @media (max-width: 640px) {
+    .herramientas input { max-width: none; order: -1; }
+    .categorias { flex-basis: 100%; }
+  }
+  .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; padding-bottom: 60px; }
+  .producto { background: var(--tarjeta); border-radius: var(--radio); overflow: hidden; box-shadow: var(--sombra); display: flex; flex-direction: column; }
+  .producto img { aspect-ratio: 4 / 3; width: 100%; object-fit: cover; background: var(--linea); }
+  .producto .cuerpo { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .producto .cat { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--suave); font-weight: 700; }
+  .producto h3 { font-size: 18px; }
+  .producto p { margin: 0; color: var(--suave); font-size: 14px; flex: 1; }
+  .producto .pie { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; gap: 8px; }
+  .producto.agotado img { filter: grayscale(.7); opacity: .7; }
+  .marca-stock { font-size: 12px; font-weight: 700; color: var(--peligro); }
+  .precio { font-weight: 800; font-size: 19px; color: var(--acento); }
+  .boton-carrito { position: relative; background: rgba(255,255,255,.12); color: #fff; }
+  .contador { position: absolute; top: -6px; right: -6px; background: var(--acento); color: #fff; border-radius: 999px; min-width: 22px; height: 22px; font-size: 12px; display: grid; place-items: center; padding: 0 6px; }
+  .linea-carrito { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--linea); }
+  .linea-carrito img { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; }
+  .linea-carrito .nombre { font-weight: 700; font-size: 15px; }
+  .linea-carrito .unidad { color: var(--suave); font-size: 13px; }
+  .cantidad { display: inline-flex; align-items: center; border: 1.5px solid var(--linea); border-radius: 999px; overflow: hidden; }
+  .cantidad button { border: 0; background: none; width: 32px; height: 32px; cursor: pointer; font-size: 18px; }
+  .cantidad span { min-width: 24px; text-align: center; font-weight: 700; }
+  .total { display: flex; justify-content: space-between; font-weight: 800; font-size: 20px; padding: 16px 0 6px; }
+  .nota { color: var(--suave); font-size: 13px; margin: 0 0 16px; }
+  .metodos { display: grid; gap: 8px; }
+  .metodo { display: flex; gap: 12px; align-items: flex-start; border: 1.5px solid var(--linea); border-radius: 12px; padding: 12px; cursor: pointer; }
+  .metodo:has(input:checked) { border-color: var(--acento); background: #FFFBF3; }
+  .metodo input { margin-top: 4px; accent-color: var(--acento); }
+  .metodo small { display: block; color: var(--suave); }
+  .resumen-mini { background: var(--fondo); border-radius: 12px; padding: 12px 14px; font-size: 14px; margin-bottom: 16px; }
+  .resumen-mini div { display: flex; justify-content: space-between; gap: 10px; }
+  .listo { text-align: center; }
+  .listo .icono { width: 64px; height: 64px; border-radius: 50%; background: #DCFCE7; color: var(--exito); display: grid; place-items: center; font-size: 34px; margin: 0 auto 12px; }
+  .instrucciones { background: #FFFBEB; border: 1.5px solid #FDE68A; border-radius: 12px; padding: 14px; text-align: left; margin: 16px 0; }
+  .instrucciones strong { display: block; margin-bottom: 4px; }
+  .acciones { display: grid; gap: 10px; }
+  footer { border-top: 1px solid var(--linea); padding: 24px 0 40px; color: var(--suave); font-size: 14px; }
+  footer .envoltura { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+</style>
+</head>
+<body>
+
+<div id="avisoDemo" class="aviso-demo oculto">
+  <div class="envoltura">Modo demostración: los pedidos se guardan solo en este navegador. <a href="panel.html" target="_blank">Abrir el panel del vendedor</a> (demo@tienda.com / demo1234).</div>
+</div>
+
+<header class="barra">
+  <div class="envoltura">
+    <a class="marca" href="./"><span class="logo" id="logo"></span><strong id="nombreNegocio"></strong></a>
+    <button class="boton boton-carrito peque" id="abrirCarrito" aria-label="Ver carrito">
+      🛒 Carrito <span class="contador oculto" id="contador">0</span>
+    </button>
+  </div>
+</header>
+
+<main class="envoltura">
+  <section class="portada">
+    <h1 id="eslogan"></h1>
+    <p id="subtitulo">Elige tus productos, envía tu pedido y págalo por el medio que prefieras.</p>
+  </section>
+
+  <div class="herramientas">
+    <div class="categorias" id="categorias"></div>
+    <input type="search" id="buscar" placeholder="Buscar producto…" aria-label="Buscar producto">
+  </div>
+
+  <section class="rejilla" id="rejilla"><p class="vacio">Cargando productos…</p></section>
+</main>
+
+<footer>
+  <div class="envoltura">
+    <span id="pieNegocio"></span>
+    <a id="pieWhatsApp" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+  </div>
+</footer>
+
+<!-- Carrito -->
+<div class="fondo-modal oculto" id="modalCarrito">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tituloCarrito">
+    <div class="modal-cabeza"><h2 id="tituloCarrito">Tu pedido</h2><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
+    <div id="lineasCarrito"></div>
+    <div class="total"><span>Total</span><span id="totalCarrito">$0</span></div>
+    <p class="nota" id="notaEnvio"></p>
+    <div class="acciones">
+      <button class="boton acento ancho" id="irAComprar">Continuar con la compra</button>
+      <button class="boton claro ancho" data-cerrar>Seguir viendo productos</button>
+    </div>
+  </div>
+</div>
+
+<!-- Orden de compra -->
+<div class="fondo-modal oculto" id="modalOrden">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tituloOrden">
+    <div class="modal-cabeza"><h2 id="tituloOrden">Orden de compra</h2><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
+    <form id="formOrden" novalidate>
+      <div class="resumen-mini" id="resumenOrden"></div>
+      <div class="campo"><label for="fNombre">Nombre completo *</label><input type="text" id="fNombre" maxlength="120" autocomplete="name" required></div>
+      <div class="campo"><label for="fTelefono">Celular (WhatsApp) *</label><input type="tel" id="fTelefono" maxlength="30" autocomplete="tel" placeholder="300 123 4567" required></div>
+      <div class="campo"><label for="fDireccion">Dirección de entrega *</label><input type="text" id="fDireccion" maxlength="250" autocomplete="street-address" placeholder="Calle 00 # 00-00, apto 000" required></div>
+      <div class="campo"><label for="fCiudad">Barrio y ciudad</label><input type="text" id="fCiudad" maxlength="80"></div>
+      <div class="campo"><label for="fNotas">Notas para el vendedor</label><textarea id="fNotas" maxlength="500" placeholder="Ej: mensaje para la torta, hora preferida de entrega…"></textarea></div>
+      <div class="campo"><label>¿Cómo vas a pagar? *</label><div class="metodos" id="metodos"></div></div>
+      <p class="error" id="errorOrden" role="alert"></p>
+      <button class="boton acento ancho" type="submit" id="enviarOrden">Enviar pedido</button>
+      <p class="nota" style="margin-top:10px">Al enviar autorizas el uso de tus datos solo para gestionar este pedido.</p>
+    </form>
+  </div>
+</div>
+
+<!-- Pedido enviado -->
+<div class="fondo-modal oculto" id="modalListo">
+  <div class="modal listo" role="dialog" aria-modal="true" aria-labelledby="tituloListo">
+    <div class="icono">✓</div>
+    <h2 id="tituloListo">¡Pedido recibido!</h2>
+    <p id="textoListo" class="nota" style="margin:8px 0 0"></p>
+    <div class="instrucciones" id="instrucciones"></div>
+    <div class="acciones">
+      <a class="boton whatsapp ancho" id="botonWhatsApp" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+      <a class="boton acento ancho oculto" id="botonEnlacePago" target="_blank" rel="noopener">Ir a pagar</a>
+      <button class="boton claro ancho" data-cerrar>Volver a la tienda</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast oculto" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="datos.js"></script>
+<script>
+(function () {
+  const D = window.DATOS, C = D.config, U = D.util;
+  const $ = (id) => document.getElementById(id);
+  let productos = [], categoria = "Todos", busqueda = "";
+  let carrito = [];
+  try { carrito = JSON.parse(localStorage.getItem("tienda_carrito") || "[]"); } catch (e) { carrito = []; }
+
+  /* ---- Marca ---- */
+  const raiz = document.documentElement.style;
+  if (C.colorPrimario) raiz.setProperty("--primario", C.colorPrimario);
+  if (C.colorAcento) raiz.setProperty("--acento", C.colorAcento);
+  document.title = C.negocio + (C.eslogan ? " · " + C.eslogan : "");
+  $("nombreNegocio").textContent = C.negocio;
+  $("logo").innerHTML = C.logo ? `<img src="${U.esc(C.logo)}" alt="">` : U.esc((C.negocio || "T")[0]);
+  $("eslogan").textContent = C.eslogan || C.negocio;
+  if (C.ciudad) $("subtitulo").textContent += " Entregas en " + C.ciudad + ".";
+  $("pieNegocio").textContent = "© " + new Date().getFullYear() + " " + C.negocio;
+  $("pieWhatsApp").href = U.linkWhatsApp(C.whatsapp, "Hola, tengo una pregunta sobre sus productos.");
+  $("notaEnvio").textContent = [C.textoEnvio, C.tiempoEntrega].filter(Boolean).join(" ");
+  if (D.modo === "demo") $("avisoDemo").classList.remove("oculto");
+
+  /* ---- Utilidades de interfaz ---- */
+  const imagen = (p) => p.imagen_url || U.imagenRelleno(p.nombre, p.categoria);
+  function abrir(id) { $(id).classList.remove("oculto"); document.body.style.overflow = "hidden"; }
+  function cerrar(id) { $(id).classList.add("oculto"); if (!document.querySelector(".fondo-modal:not(.oculto)")) document.body.style.overflow = ""; }
+  document.querySelectorAll(".fondo-modal").forEach((m) => {
+    m.addEventListener("click", (e) => { if (e.target === m || e.target.closest("[data-cerrar]")) cerrar(m.id); });
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") document.querySelectorAll(".fondo-modal:not(.oculto)").forEach((m) => cerrar(m.id));
+  });
+  let tiempoToast;
+  function aviso(t) {
+    $("toast").textContent = t; $("toast").classList.remove("oculto");
+    clearTimeout(tiempoToast); tiempoToast = setTimeout(() => $("toast").classList.add("oculto"), 2400);
+  }
+
+  /* ---- Catálogo ---- */
+  function pintarCategorias() {
+    const cats = ["Todos", ...new Set(productos.map((p) => p.categoria || "General"))];
+    $("categorias").innerHTML = cats.map((c) =>
+      `<button class="chip${c === categoria ? " activo" : ""}" data-cat="${U.esc(c)}">${U.esc(c)}</button>`).join("");
+  }
+  function pintarProductos() {
+    const q = busqueda.trim().toLowerCase();
+    const lista = productos.filter((p) =>
+      (categoria === "Todos" || (p.categoria || "General") === categoria) &&
+      (!q || (p.nombre + " " + p.descripcion).toLowerCase().includes(q)));
+    $("rejilla").innerHTML = lista.length ? lista.map((p) => `
+      <article class="producto${U.agotado(p) ? " agotado" : ""}">
+        <img src="${U.esc(imagen(p))}" alt="${U.esc(p.nombre)}" loading="lazy">
+        <div class="cuerpo">
+          <span class="cat">${U.esc(p.categoria)}</span>
+          <h3>${U.esc(p.nombre)}</h3>
+          <p>${U.esc(p.descripcion)}</p>
+          ${!U.agotado(p) && p.existencias != null && p.existencias <= 5 ? `<span class="marca-stock">¡Quedan ${p.existencias}!</span>` : ""}
+          <div class="pie"><span class="precio">${U.pesos(p.precio)}</span>
+            ${U.agotado(p) ? `<button class="boton claro peque" disabled>Agotado</button>`
+              : `<button class="boton acento peque" data-comprar="${p.id}">Comprar</button>`}</div>
+        </div>
+      </article>`).join("") : `<p class="vacio">No encontramos productos con esa búsqueda.</p>`;
+  }
+  $("categorias").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-cat]"); if (!b) return;
+    categoria = b.dataset.cat; pintarCategorias(); pintarProductos();
+  });
+  $("buscar").addEventListener("input", (e) => { busqueda = e.target.value; pintarProductos(); });
+  $("rejilla").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-comprar]"); if (!b) return;
+    agregar(Number(b.dataset.comprar));
+  });
+
+  /* ---- Carrito ---- */
+  function guardarCarrito() {
+    try { localStorage.setItem("tienda_carrito", JSON.stringify(carrito)); } catch (e) { /* sin almacenamiento */ }
+    const n = carrito.reduce((s, i) => s + i.cantidad, 0);
+    $("contador").textContent = n; $("contador").classList.toggle("oculto", !n);
+  }
+  function lineas() {
+    return carrito.map((i) => ({ ...i, p: productos.find((p) => p.id === i.id) })).filter((x) => x.p);
+  }
+  function total() { return lineas().reduce((s, x) => s + x.p.precio * x.cantidad, 0); }
+  // Máximo que se puede pedir de un producto (99 o las unidades que queden)
+  function tope(id) {
+    const p = productos.find((x) => x.id === id);
+    return p && p.existencias != null ? Math.min(99, p.existencias) : 99;
+  }
+  function agregar(id) {
+    const i = carrito.find((x) => x.id === id);
+    if (i && i.cantidad >= tope(id)) aviso("No hay más unidades disponibles de este producto.");
+    if (i) i.cantidad = Math.min(tope(id), i.cantidad + 1); else carrito.push({ id, cantidad: 1 });
+    guardarCarrito(); pintarCarrito(); abrir("modalCarrito");
+  }
+  function pintarCarrito() {
+    const ls = lineas();
+    $("lineasCarrito").innerHTML = ls.length ? ls.map((x) => `
+      <div class="linea-carrito">
+        <img src="${U.esc(imagen(x.p))}" alt="">
+        <div><div class="nombre">${U.esc(x.p.nombre)}</div><div class="unidad">${U.pesos(x.p.precio)} c/u</div></div>
+        <div class="cantidad">
+          <button data-menos="${x.id}" aria-label="Quitar uno">−</button><span>${x.cantidad}</span><button data-mas="${x.id}" aria-label="Agregar uno">+</button>
+        </div>
+      </div>`).join("") : `<p class="vacio">Tu carrito está vacío.</p>`;
+    $("totalCarrito").textContent = U.pesos(total());
+    $("irAComprar").disabled = !ls.length;
+  }
+  $("lineasCarrito").addEventListener("click", (e) => {
+    const mas = e.target.closest("[data-mas]"), menos = e.target.closest("[data-menos]");
+    if (!mas && !menos) return;
+    const id = Number((mas || menos).dataset[mas ? "mas" : "menos"]);
+    const i = carrito.find((x) => x.id === id); if (!i) return;
+    i.cantidad += mas ? 1 : -1;
+    if (i.cantidad > tope(id)) { i.cantidad = tope(id); aviso("No hay más unidades disponibles de este producto."); }
+    if (i.cantidad < 1) carrito = carrito.filter((x) => x.id !== id);
+    guardarCarrito(); pintarCarrito();
+  });
+  $("abrirCarrito").addEventListener("click", () => { pintarCarrito(); abrir("modalCarrito"); });
+
+  /* ---- Orden de compra ---- */
+  const metodos = C.metodosPago || [];
+  $("metodos").innerHTML = metodos.map((m, k) => `
+    <label class="metodo"><input type="radio" name="metodo" value="${U.esc(m.id)}"${k === 0 ? " checked" : ""}>
+      <span><strong>${U.esc(m.nombre)}</strong><small>${U.esc(m.descripcion || "")}</small></span></label>`).join("");
+  ["fNombre", "fTelefono", "fDireccion", "fCiudad"].forEach((id) => {
+    try { const v = localStorage.getItem("tienda_" + id); if (v) $(id).value = v; } catch (e) { /* nada */ }
+  });
+
+  $("irAComprar").addEventListener("click", () => {
+    const ls = lineas();
+    $("resumenOrden").innerHTML = ls.map((x) =>
+      `<div><span>${x.cantidad} × ${U.esc(x.p.nombre)}</span><span>${U.pesos(x.p.precio * x.cantidad)}</span></div>`).join("") +
+      `<div style="font-weight:800;margin-top:6px"><span>Total</span><span>${U.pesos(total())}</span></div>`;
+    $("errorOrden").textContent = "";
+    cerrar("modalCarrito"); abrir("modalOrden");
+  });
+
+  $("formOrden").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const v = (id) => $(id).value.trim();
+    const metodoId = (document.querySelector("input[name=metodo]:checked") || {}).value;
+    const metodo = metodos.find((m) => m.id === metodoId);
+    const tel = v("fTelefono").replace(/\D/g, "");
+    if (!v("fNombre") || !v("fDireccion")) return ($("errorOrden").textContent = "Completa tu nombre y la dirección de entrega.");
+    if (tel.length < 7) return ($("errorOrden").textContent = "Escribe un número de celular válido.");
+    if (!metodo) return ($("errorOrden").textContent = "Elige cómo vas a pagar.");
+
+    const boton = $("enviarOrden");
+    boton.disabled = true; boton.textContent = "Enviando…"; $("errorOrden").textContent = "";
+    try {
+      const r = await D.crearPedido({
+        nombre: v("fNombre"), telefono: v("fTelefono"), direccion: v("fDireccion"),
+        ciudad: v("fCiudad"), notas: v("fNotas"), metodo: metodo.nombre,
+        items: carrito.map((i) => ({ id: i.id, cantidad: i.cantidad }))
+      });
+      ["fNombre", "fTelefono", "fDireccion", "fCiudad"].forEach((id) => {
+        try { localStorage.setItem("tienda_" + id, v(id)); } catch (err) { /* nada */ }
+      });
+      mostrarListo(r, metodo, { nombre: v("fNombre"), telefono: v("fTelefono"),
+        direccion: [v("fDireccion"), v("fCiudad")].filter(Boolean).join(", "), notas: v("fNotas") });
+      carrito = []; guardarCarrito(); $("fNotas").value = "";
+    } catch (err) {
+      $("errorOrden").textContent = "No se pudo enviar el pedido: " + err.message;
+      if (/disponible|quedan/i.test(err.message)) { await cargar(); pintarCarrito(); }
+    } finally {
+      boton.disabled = false; boton.textContent = "Enviar pedido";
+    }
+  });
+
+  function mostrarListo(r, metodo, cliente) {
+    $("tituloListo").textContent = "¡Pedido #" + r.id + " recibido!";
+    $("textoListo").textContent = "Ya le llegó al vendedor. Total: " + U.pesos(r.total) + ".";
+    $("instrucciones").innerHTML = `<strong>Pago: ${U.esc(metodo.nombre)}</strong>${U.esc(metodo.instrucciones || "")}`;
+    const mensaje = [
+      "Hola " + C.negocio + ", acabo de hacer el pedido #" + r.id + ":",
+      ...r.items.map((i) => "• " + i.cantidad + " × " + i.nombre + " (" + U.pesos(i.precio * i.cantidad) + ")"),
+      "Total: " + U.pesos(r.total),
+      "Pago: " + metodo.nombre,
+      "Nombre: " + cliente.nombre,
+      "Celular: " + cliente.telefono,
+      "Dirección: " + cliente.direccion,
+      cliente.notas ? "Notas: " + cliente.notas : ""
+    ].filter(Boolean).join("\n");
+    $("botonWhatsApp").href = U.linkWhatsApp(C.whatsapp, mensaje);
+    $("botonWhatsApp").textContent = /contra/i.test(metodo.id) ? "Confirmar por WhatsApp" : "Enviar comprobante por WhatsApp";
+    $("botonEnlacePago").classList.toggle("oculto", !metodo.enlace);
+    if (metodo.enlace) $("botonEnlacePago").href = metodo.enlace;
+    cerrar("modalOrden"); abrir("modalListo");
+  }
+
+  /* ---- Inicio ---- */
+  async function cargar() {
+    try {
+      productos = await D.productos(false);
+      carrito = carrito.filter((i) => productos.some((p) => p.id === i.id && !U.agotado(p)));
+      carrito.forEach((i) => { i.cantidad = Math.min(i.cantidad, tope(i.id)); });
+      guardarCarrito(); pintarCategorias(); pintarProductos();
+    } catch (err) {
+      $("rejilla").innerHTML = `<p class="vacio">No se pudieron cargar los productos. ${U.esc(err.message)}</p>`;
+    }
+  }
+  cargar();
+})();
+</script>
+</body>
+</html>
