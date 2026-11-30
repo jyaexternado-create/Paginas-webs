@@ -131,7 +131,7 @@
 
   /* ---------- MODO DEMOSTRACIÓN (localStorage) ---------- */
   function crearDemo() {
-    const CLAVE = "tienda_demo_v1";
+    const CLAVE = "tienda_demo_v2";
     const EJEMPLO = [
       ["Torta de chocolate (1 lb)", "Bizcocho húmedo de chocolate con ganache. Para 8 a 10 porciones.", 48000, "Tortas"],
       ["Torta de zanahoria (1 lb)", "Con nueces y crema de queso. Para 8 a 10 porciones.", 45000, "Tortas"],
