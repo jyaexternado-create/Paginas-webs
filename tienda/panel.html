@@ -431,7 +431,13 @@
         aviso(p.visible ? "Producto oculto de la tienda" : "Producto visible en la tienda");
       }
       if (b.dataset.accion === "borrar") {
-        if (!confirm("¿Borrar \"" + p.nombre + "\"? Si solo quieres que no se vea, usa Ocultar.")) return;
+        // Confirmación en dos clics (sin ventanas emergentes del navegador)
+        if (b.dataset.seguro !== "1") {
+          b.dataset.seguro = "1"; b.textContent = "¿Seguro? Toca otra vez";
+          aviso("Si solo quieres que no se vea, usa Ocultar.");
+          setTimeout(() => { if (b.isConnected) { b.dataset.seguro = ""; b.textContent = "Borrar"; } }, 4000);
+          return;
+        }
         await D.eliminarProducto(p.id); aviso("Producto borrado");
       }
       cargarProductos();
