@@ -1,0 +1,177 @@
+/* =====================================================================
+   ECOM-001 · CHECKOUT DEMOSTRATIVO
+   Tres pasos (datos, entrega, pago) y una confirmación.
+   IMPORTANTE: no cobra, no crea pedidos, no envía datos a ningún
+   servidor y no guarda los datos personales. No pide datos de tarjeta.
+   Para una tienda real se conecta una pasarela (Wompi, ePayco,
+   Mercado Pago) o una plataforma (Shopify, WooCommerce, Tiendanube).
+   ===================================================================== */
+window.Brava = window.Brava || {};
+
+(() => {
+  'use strict';
+  const B = window.Brava;
+  const C = TIENDA.config;
+  let paso = 1;
+  let enviando = false;
+
+  const $ = (id) => document.getElementById(id);
+  const valor = (id) => ($(id).value || '').trim();
+  const radio = (nombre) => (document.querySelector(`input[name="${nombre}"]:checked`) || {}).value;
+
+  /* ---------- Validación ---------- */
+  const REGLAS = {
+    'co-nombre': (v) => v.length >= 3 && /\s/.test(v) ? '' : 'Escribe tu nombre y apellido.',
+    'co-correo': (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Escribe un correo válido, por ejemplo nombre@correo.com.',
+    'co-telefono': (v) => /^3\d{9}$/.test(v.replace(/[\s-]/g, '')) ? '' : 'Escribe un celular colombiano de 10 dígitos que empiece por 3.',
+    'co-direccion': (v) => v.length >= 6 ? '' : 'Escribe la dirección completa.',
+    'co-ciudad': (v) => v.length >= 3 ? '' : 'Escribe la ciudad o municipio.',
+    'co-departamento': (v) => v ? '' : 'Elige un departamento.'
+  };
+
+  function marcar(id, mensaje) {
+    const campo = $(id);
+    const error = $(`${id}-error`);
+    campo.setAttribute('aria-invalid', mensaje ? 'true' : 'false');
+    if (error) error.textContent = mensaje;
+    return !mensaje;
+  }
+
+  const camposDelPaso = (n) => {
+    if (n === 1) return ['co-nombre', 'co-correo', 'co-telefono'];
+    if (n === 2) return radio('entrega') === 'recoger' ? [] : ['co-direccion', 'co-ciudad', 'co-departamento'];
+    return [];
+  };
+
+  function validarPaso(n) {
+    let primero = null;
+    camposDelPaso(n).forEach((id) => {
+      const ok = marcar(id, REGLAS[id](valor(id)));
+      if (!ok && !primero) primero = id;
+    });
+    if (n === 3) {
+      const acepta = $('co-acepto').checked;
+      $('co-acepto-error').textContent = acepta ? '' : 'Debes aceptar que esta compra es una demostración.';
+      $('co-acepto').setAttribute('aria-invalid', acepta ? 'false' : 'true');
+      if (!acepta && !primero) primero = 'co-acepto';
+    }
+    if (primero) { $(primero).focus(); return false; }
+    return true;
+  }
+
+  /* ---------- Pasos ---------- */
+  function irA(n) {
+    paso = n;
+    document.querySelectorAll('#checkout-form [data-paso]').forEach((s) => { s.hidden = Number(s.dataset.paso) !== n; });
+    document.querySelectorAll('#checkout-pasos [data-indicador]').forEach((li) => {
+      const i = Number(li.dataset.indicador);
+      li.classList.toggle('hecho', i < n);
+      if (i === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    });
+    const titulo = document.querySelector(`#checkout-form [data-paso="${n}"] h3`);
+    if (titulo) titulo.focus();
+    resumen();
+  }
+
+  function alternarDireccion() {
+    const recoger = radio('entrega') === 'recoger';
+    $('co-bloque-direccion').hidden = recoger;
+    resumen();
+  }
+
+  /* ---------- Resumen del pedido ---------- */
+  function resumen() {
+    const entrega = radio('entrega') || 'estandar';
+    $('co-resumen-lista').replaceChildren(...B.carrito.lineas().map((l) => {
+      const p = B.producto(l.id);
+      return B.el('li', { class: 'resumen__linea' },
+        B.el('span', { class: 'resumen__img', html: B.ilustracion(p, l.color) }),
+        B.el('span', { class: 'resumen__texto' },
+          B.el('strong', { text: p.nombre }),
+          B.el('small', { text: `${B.color(l.color).nombre} · ${l.talla} · ${l.cantidad} ${l.cantidad === 1 ? 'unidad' : 'unidades'}` })),
+        B.el('span', { class: 'resumen__precio', text: B.cop(B.carrito.subtotalLinea(l)) }));
+    }));
+    const envio = B.carrito.envio(entrega);
+    $('co-subtotal').textContent = B.cop(B.carrito.subtotal());
+    $('co-envio').textContent = envio === 0 ? 'Gratis' : B.cop(envio);
+    $('co-total').textContent = B.cop(B.carrito.total(entrega));
+  }
+
+  /* ---------- Abrir / confirmar ---------- */
+  B.abrirCheckout = () => {
+    if (!B.carrito.lineas().length) { B.aviso('Tu carrito está vacío.', 'error'); return; }
+    const panelCarrito = $('panel-carrito');
+    if (panelCarrito.open) panelCarrito.close();
+    $('checkout-form').hidden = false;
+    $('checkout-pasos').hidden = false;
+    $('checkout-resumen').hidden = false;
+    $('checkout-confirmacion').hidden = true;
+    enviando = false;
+    B.abrirPanel($('panel-checkout'));
+    irA(1);
+  };
+
+  function confirmar(e) {
+    e.preventDefault();
+    if (enviando) return;                   // evita doble envío
+    if (!validarPaso(3)) return;
+    enviando = true;
+    const boton = $('co-confirmar');
+    boton.disabled = true;
+    boton.textContent = 'Procesando demostración…';
+
+    const entrega = C.metodosEntrega.find((m) => m.id === radio('entrega'));
+    const pago = C.metodosPago.find((m) => m.id === radio('pago'));
+    const total = B.carrito.total(entrega.id);
+    const unidades = B.carrito.cantidadTotal();
+    const referencia = `BRV-DEMO-${String(Math.floor(1000 + Math.random() * 9000))}`;
+
+    setTimeout(() => {
+      $('cf-referencia').textContent = referencia;
+      $('cf-nombre').textContent = valor('co-nombre').split(/\s+/)[0];
+      $('cf-detalle').textContent = `${unidades} ${unidades === 1 ? 'prenda' : 'prendas'} · ${entrega.nombre} · ${pago.nombre} · Total simulado ${B.cop(total)}`;
+      $('checkout-form').hidden = true;
+      $('checkout-pasos').hidden = true;
+      $('checkout-resumen').hidden = true;
+      $('checkout-confirmacion').hidden = false;
+      $('checkout-confirmacion').focus();
+      // Se vacía el carrito y se borran los datos escritos: nada queda guardado.
+      B.carrito.vaciar();
+      $('checkout-form').reset();
+      document.querySelectorAll('#checkout-form [aria-invalid]').forEach((c) => c.setAttribute('aria-invalid', 'false'));
+      document.querySelectorAll('#checkout-form .campo__error').forEach((p) => { p.textContent = ''; });
+      alternarDireccion();
+      boton.disabled = false;
+      boton.textContent = 'Confirmar pedido de demostración';
+    }, B.reducirMovimiento ? 0 : 600);
+  }
+
+  /* ---------- Montaje ---------- */
+  document.addEventListener('DOMContentLoaded', () => {
+    const select = $('co-departamento');
+    select.append(...TIENDA.departamentos.map((d) => B.el('option', { value: d }, d)));
+
+    const crearOpcion = (nombre, m, i, extra) => B.el('label', { class: 'opcion' },
+      B.el('input', { type: 'radio', name: nombre, value: m.id, checked: i === 0 }),
+      B.el('span', { class: 'opcion__texto' },
+        B.el('strong', { text: m.nombre }),
+        B.el('small', { text: m.detalle })),
+      extra ? B.el('span', { class: 'opcion__precio', text: extra }) : null);
+
+    $('co-entregas').append(...C.metodosEntrega.map((m, i) => crearOpcion('entrega', m, i, m.costo ? B.cop(m.costo) : 'Gratis')));
+    $('co-pagos').append(...C.metodosPago.map((m, i) => crearOpcion('pago', m, i)));
+
+    $('checkout-form').addEventListener('change', (e) => { if (e.target.name === 'entrega') alternarDireccion(); });
+    $('checkout-form').addEventListener('submit', confirmar);
+    // Validación al salir de cada campo (solo si ya se escribió algo).
+    Object.keys(REGLAS).forEach((id) => $(id).addEventListener('blur', () => { if (valor(id)) marcar(id, REGLAS[id](valor(id))); }));
+    document.querySelectorAll('#checkout-form [data-siguiente]').forEach((b) => b.addEventListener('click', () => { if (validarPaso(paso)) irA(paso + 1); }));
+    document.querySelectorAll('#checkout-form [data-anterior]').forEach((b) => b.addEventListener('click', () => irA(paso - 1)));
+    $('carrito-pagar').addEventListener('click', B.abrirCheckout);
+    $('cf-volver').addEventListener('click', () => {
+      $('panel-checkout').close();
+      $('tienda').scrollIntoView({ behavior: B.reducirMovimiento ? 'auto' : 'smooth' });
+    });
+    B.escuchar('carrito', () => { if ($('panel-checkout').open && !$('checkout-resumen').hidden) resumen(); });
+  });
+})();
