@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- SEO básico. Estos valores se cambian A MANO por cliente: los buscadores
+       y las redes sociales los leen sin ejecutar JavaScript (ver README). -->
+  <title>Cumbrera Soluciones Digitales | Consultoría tecnológica para pymes</title>
+  <meta name="description" content="Consultoría en tecnología y transformación digital para pequeñas y medianas empresas en Colombia: diagnóstico, software a la medida, datos, automatización y capacitación. (Sitio demostrativo)">
+  <meta name="robots" content="noindex, nofollow"><!-- QUITAR al publicar para un cliente real -->
+  <link rel="canonical" href="https://SU-DOMINIO.example/">
+  <meta name="theme-color" content="#1f3a5f">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- Compartir en redes (Open Graph / Twitter) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:site_name" content="Cumbrera Soluciones Digitales">
+  <meta property="og:title" content="Cumbrera Soluciones Digitales | Consultoría tecnológica para pymes">
+  <meta property="og:description" content="Diagnóstico, software a la medida, datos y capacitación para pymes colombianas. (Sitio demostrativo)">
+  <meta property="og:url" content="https://SU-DOMINIO.example/">
+  <meta property="og:image" content="https://SU-DOMINIO.example/assets/images/og-demo.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- defer: los scripts se ejecutan cuando el HTML ya está cargado, en este orden -->
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- Franja de demostración: se oculta con config.modoDemostracion = false -->
+  <div class="franja-demo" id="franja-demo" hidden>
+    Sitio de demostración: la empresa, las personas, las cifras y los datos de contacto son ficticios.
+  </div>
+
+  <!-- 3.1 Encabezado y navegación -->
+  <header class="encabezado" id="inicio">
+    <div class="contenedor encabezado__fila">
+      <a class="marca" href="#inicio" id="marca" aria-label="Ir al inicio">Cumbrera Soluciones Digitales</a>
+
+      <button class="menu-boton" id="menu-boton" type="button"
+              aria-expanded="false" aria-controls="menu-principal">
+        <span class="menu-boton__icono" aria-hidden="true">☰</span>
+        <span class="menu-boton__texto">Menú</span>
+      </button>
+
+      <nav class="nav" id="menu-principal" aria-label="Menú principal">
+        <ul class="nav__lista">
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#equipo">Equipo</a></li>
+          <li><a href="#testimonios">Testimonios</a></li>
+          <li><a href="#preguntas">Preguntas</a></li>
+          <li><a class="boton boton--primario" href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+
+    <!-- 3.2 Sección principal -->
+    <section class="hero" aria-labelledby="hero-titulo">
+      <div class="contenedor hero__fila">
+        <div class="hero__texto">
+          <h1 id="hero-titulo">Tecnología que su empresa sí puede usar</h1>
+          <p id="hero-descripcion"></p>
+          <p class="hero__propuesta" id="hero-propuesta"></p>
+          <div class="hero__botones">
+            <a class="boton boton--primario" href="#servicios" id="hero-btn-servicios">Conocer los servicios</a>
+            <a class="boton boton--secundario" href="#contacto" id="hero-btn-contacto">Hablar con un consultor</a>
+          </div>
+        </div>
+        <figure class="hero__imagen" id="hero-imagen"></figure>
+      </div>
+    </section>
+
+    <!-- 3.3 Sobre nosotros -->
+    <section class="seccion" id="nosotros" aria-labelledby="nosotros-titulo">
+      <div class="contenedor">
+        <h2 id="nosotros-titulo">Sobre nosotros</h2>
+        <p class="seccion__intro" id="nosotros-presentacion"></p>
+
+        <div class="rejilla rejilla--2">
+          <article>
+            <h3>Nuestra historia</h3>
+            <div id="nosotros-historia"></div>
+          </article>
+          <div>
+            <article>
+              <h3>Misión</h3>
+              <p id="nosotros-mision"></p>
+            </article>
+            <article>
+              <h3>Visión</h3>
+              <p id="nosotros-vision"></p>
+            </article>
+          </div>
+        </div>
+
+        <h3>Valores</h3>
+        <ul class="rejilla rejilla--4 lista-limpia" id="nosotros-valores"></ul>
+
+        <h3>Lo que nos diferencia</h3>
+        <ul class="lista-check" id="nosotros-diferenciadores"></ul>
+      </div>
+    </section>
+
+    <!-- 3.4 Indicadores -->
+    <section class="seccion seccion--alterna" id="indicadores" aria-labelledby="indicadores-titulo">
+      <div class="contenedor">
+        <h2 id="indicadores-titulo">Nuestros números</h2>
+        <p class="etiqueta-demo" data-solo-demo hidden>Cifras demostrativas: no corresponden a una empresa real.</p>
+        <ul class="rejilla rejilla--4 lista-limpia indicadores" id="lista-indicadores"></ul>
+      </div>
+    </section>
+
+    <!-- 3.5 Servicios -->
+    <section class="seccion" id="servicios" aria-labelledby="servicios-titulo">
+      <div class="contenedor">
+        <h2 id="servicios-titulo">Servicios</h2>
+        <p class="seccion__intro">Elija un servicio y pulse «Consultar» para escribirnos sobre él.</p>
+        <ul class="rejilla rejilla--3 lista-limpia" id="lista-servicios"></ul>
+      </div>
+    </section>
+
+    <!-- 3.6 Portafolio -->
+    <section class="seccion seccion--alterna" id="proyectos" aria-labelledby="proyectos-titulo">
+      <div class="contenedor">
+        <h2 id="proyectos-titulo">Proyectos</h2>
+        <p class="etiqueta-demo" data-solo-demo hidden>Proyectos demostrativos con clientes ficticios.</p>
+
+        <div class="filtros" role="group" aria-label="Filtrar proyectos por categoría" id="filtros-proyectos"></div>
+        <p class="filtros__estado" id="estado-filtro" aria-live="polite"></p>
+
+        <ul class="rejilla rejilla--3 lista-limpia" id="lista-proyectos"></ul>
+      </div>
+    </section>
+
+    <!-- 3.7 Equipo -->
+    <section class="seccion" id="equipo" aria-labelledby="equipo-titulo">
+      <div class="contenedor">
+        <h2 id="equipo-titulo">Equipo de trabajo</h2>
+        <p class="etiqueta-demo" data-solo-demo hidden>Personas ficticias.</p>
+        <ul class="rejilla rejilla--4 lista-limpia" id="lista-equipo"></ul>
+      </div>
+    </section>
+
+    <!-- 3.8 Testimonios -->
+    <section class="seccion seccion--alterna" id="testimonios" aria-labelledby="testimonios-titulo">
+      <div class="contenedor">
+        <h2 id="testimonios-titulo">Testimonios</h2>
+        <p class="etiqueta-demo" data-solo-demo hidden>Testimonios de demostración: no son opiniones reales ni verificadas.</p>
+        <ul class="rejilla rejilla--3 lista-limpia" id="lista-testimonios"></ul>
+      </div>
+    </section>
+
+    <!-- 3.9 Preguntas frecuentes -->
+    <section class="seccion" id="preguntas" aria-labelledby="preguntas-titulo">
+      <div class="contenedor contenedor--estrecho">
+        <h2 id="preguntas-titulo">Preguntas frecuentes</h2>
+        <div class="acordeon" id="acordeon-faq"></div>
+      </div>
+    </section>
+
+    <!-- 3.10 Contacto -->
+    <section class="seccion seccion--alterna" id="contacto" aria-labelledby="contacto-titulo">
+      <div class="contenedor">
+        <h2 id="contacto-titulo">Contacto</h2>
+        <div class="rejilla rejilla--2">
+
+          <div class="contacto__datos">
+            <h3>Datos de contacto</h3>
+            <p class="etiqueta-demo" data-solo-demo hidden>Datos de contacto ficticios.</p>
+            <dl class="datos" id="datos-contacto"></dl>
+            <h3>Horarios de atención</h3>
+            <ul id="horarios"></ul>
+            <h3>Redes sociales</h3>
+            <ul class="redes" id="redes-contacto"></ul>
+            <p><a class="boton boton--whatsapp" id="whatsapp-contacto" href="#" target="_blank" rel="noopener">Escríbanos por WhatsApp</a></p>
+          </div>
+
+          <div class="contacto__formulario">
+            <h3>Envíenos un mensaje</h3>
+            <p class="aviso" id="aviso-modo-formulario"></p>
+            <p class="nota">Los campos marcados con <span aria-hidden="true">*</span><span class="sr">asterisco</span> son obligatorios.</p>
+
+            <form id="formulario-contacto" name="contacto" novalidate>
+              <!-- Campo trampa contra robots: las personas no lo ven -->
+              <p class="oculto-trampa" aria-hidden="true">
+                <label>No llene este campo <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+              </p>
+
+              <div class="campo">
+                <label for="f-nombre">Nombre completo <span aria-hidden="true">*</span></label>
+                <input id="f-nombre" name="nombre" type="text" autocomplete="name" required maxlength="100" aria-describedby="e-nombre">
+                <p class="error" id="e-nombre" aria-live="polite"></p>
+              </div>
+
+              <div class="campo">
+                <label for="f-correo">Correo electrónico <span aria-hidden="true">*</span></label>
+                <input id="f-correo" name="correo" type="email" autocomplete="email" required maxlength="120" aria-describedby="e-correo">
+                <p class="error" id="e-correo" aria-live="polite"></p>
+              </div>
+
+              <div class="campo">
+                <label for="f-telefono">Teléfono <span aria-hidden="true">*</span></label>
+                <input id="f-telefono" name="telefono" type="tel" autocomplete="tel" required maxlength="20" aria-describedby="e-telefono f-telefono-ayuda">
+                <p class="ayuda" id="f-telefono-ayuda">Celular o fijo, de 7 a 15 dígitos. Puede incluir +57.</p>
+                <p class="error" id="e-telefono" aria-live="polite"></p>
+              </div>
+
+              <div class="campo">
+                <label for="f-empresa">Empresa</label>
+                <input id="f-empresa" name="empresa" type="text" autocomplete="organization" maxlength="100">
+              </div>
+
+              <div class="campo">
+                <label for="f-servicio">Servicio de interés <span aria-hidden="true">*</span></label>
+                <select id="f-servicio" name="servicio" required aria-describedby="e-servicio">
+                  <option value="">Seleccione un servicio</option>
+                </select>
+                <p class="error" id="e-servicio" aria-live="polite"></p>
+              </div>
+
+              <div class="campo">
+                <label for="f-mensaje">Mensaje <span aria-hidden="true">*</span></label>
+                <textarea id="f-mensaje" name="mensaje" rows="5" required minlength="10" maxlength="1500" aria-describedby="e-mensaje"></textarea>
+                <p class="error" id="e-mensaje" aria-live="polite"></p>
+              </div>
+
+              <div class="campo campo--check">
+                <input id="f-acepta" name="acepta" type="checkbox" required aria-describedby="e-acepta">
+                <label for="f-acepta">Autorizo el tratamiento de mis datos personales según la
+                  <a href="politica-privacidad.html" target="_blank" rel="noopener">política de privacidad</a>. <span aria-hidden="true">*</span></label>
+                <p class="error" id="e-acepta" aria-live="polite"></p>
+              </div>
+
+              <button class="boton boton--primario" type="submit" id="f-enviar">Enviar mensaje</button>
+              <div class="resultado" id="resultado-formulario" role="status" aria-live="polite" tabindex="-1"></div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 3.11 Pie de página -->
+  <footer class="pie">
+    <div class="contenedor rejilla rejilla--3">
+      <div>
+        <p class="pie__nombre" id="pie-nombre">Cumbrera Soluciones Digitales</p>
+        <p id="pie-descripcion"></p>
+      </div>
+      <nav aria-label="Enlaces del pie de página">
+        <h2 class="pie__titulo">Secciones</h2>
+        <ul class="lista-limpia">
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#equipo">Equipo</a></li>
+          <li><a href="#preguntas">Preguntas frecuentes</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="pie__titulo">Contacto</h2>
+        <ul class="lista-limpia" id="pie-contacto"></ul>
+        <ul class="redes" id="redes-pie"></ul>
+      </div>
+    </div>
+    <div class="contenedor pie__legal">
+      <p id="pie-copy"></p>
+      <p><a href="politica-privacidad.html">Política de privacidad</a></p>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a class="whatsapp-flotante" id="whatsapp-flotante" href="#" target="_blank" rel="noopener" hidden>WhatsApp</a>
+
+  <!-- Ventana modal de proyectos (elemento <dialog> nativo) -->
+  <dialog class="modal" id="modal-proyecto" aria-labelledby="modal-titulo">
+    <div class="modal__contenido">
+      <button class="modal__cerrar" type="button" id="modal-cerrar" aria-label="Cerrar detalles del proyecto">×</button>
+      <div id="modal-cuerpo"></div>
+    </div>
+  </dialog>
+
+  <noscript>
+    <p class="noscript">Esta página necesita JavaScript para mostrar su contenido. Actívelo en su navegador.</p>
+  </noscript>
+</body>
+</html>
