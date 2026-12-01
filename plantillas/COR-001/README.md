@@ -16,7 +16,8 @@ COR-001/
 ├─ assets/images/           hero, nosotros, proyectos/ (6), equipo/ (4), og-demo.png (redes)
 ├─ assets/icons/            favicon.svg
 ├─ herramientas/            generar-ilustraciones.py (vuelve a crear las ilustraciones con otros colores)
-├─ CAMBIOS-ETAPA-2.md       informe de cambios y evaluación
+├─ CAMBIOS-ETAPA-2.md / CAMBIOS-ETAPA-3.md  informes de cambios
+├─ FOTOS-PENDIENTES.md      qué foto real va dónde (nombre, tamaño, licencia)
 ├─ README.md
 └─ FICHA-TECNICA.md
 ```

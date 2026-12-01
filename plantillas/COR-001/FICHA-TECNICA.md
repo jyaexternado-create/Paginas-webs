@@ -47,3 +47,8 @@ Prueba manual sugerida: abrir en un celular, recorrer el menú, filtrar proyecto
 
 Misma batería automática en Chromium (Playwright), 44 comprobaciones, todas correctas, más estas nuevas: el proyecto destacado cambia con el filtro; todas las imágenes cargan; modo `whatsapp` (se interceptó la apertura: abre wa.me con el mensaje y no envía nada); modo `endpoint` con un servidor **simulado** (muestra «Mensaje recibido») y sin endpoint (muestra «No se pudo enviar»). También se revisaron capturas a 375 px y 1440 px (página completa, menú móvil abierto y modal).
 Sigue sin probarse: Safari, Firefox, celulares físicos, lectores de pantalla, Formspree o Netlify Forms reales y la publicación en Netlify.
+
+## Pruebas de la etapa 3 (1-dic-2026)
+
+Se volvió a correr la batería completa en Chromium (Playwright) después de los acabados: 44 comprobaciones, todas correctas (navegación, menú móvil, filtros, modal, acordeón, formulario en sus modos demo, whatsapp y endpoint simulado, imágenes, accesibilidad básica, sin desbordamiento a 375, 768 y 1280 px, sin errores de consola ni rutas rotas). Se revisaron capturas a 375 px. No hubo cambios en `data.js` ni en `main.js`.
+Sin probar: Safari, Firefox, celulares físicos, lectores de pantalla. Fotos reales: pendientes (ver `FOTOS-PENDIENTES.md`).
