@@ -4,11 +4,11 @@
 |---|---|
 | Código | COR-001 |
 | Nombre | Página corporativa empresarial |
-| Etapa | 1 de 2: estructura y funcionamiento (sin diseño visual avanzado) |
+| Etapa | 2 de 2: diseño visual «Premium Corporate Editorial» |
 | Tecnología | HTML5 semántico, CSS3, JavaScript moderno sin frameworks |
-| Dependencias externas | Ninguna (ni librerías ni fuentes externas). Los únicos enlaces externos son WhatsApp, Google Maps y redes sociales. |
+| Dependencias externas | Solo Google Fonts (Fraunces y Manrope), con Georgia y la fuente del sistema como respaldo si no cargan. Sin librerías. Enlaces externos: WhatsApp, Google Maps y redes. |
 | Alojamiento | Estático (Netlify, GitHub Pages o cualquier hosting) |
-| Peso aproximado | ~70 KB en total |
+| Peso aproximado | ~210 KB en total (imágenes SVG ~140 KB) |
 | Navegadores | Versiones actuales de Chrome, Edge, Firefox y Safari (la ventana modal usa `<dialog>`, soportado desde 2022) |
 | Fecha | 1 de diciembre de 2026 |
 
@@ -35,10 +35,15 @@
 - Guardar mensajes, enviar correos de confirmación o llevar un CRM.
 - Contadores de visitas o analítica (Google Analytics, etc.): no incluidos.
 
-## Pruebas ejecutadas (1-dic-2026)
+## Pruebas de la etapa 1 (1-dic-2026)
 
 Ejecutadas de verdad con Chromium automatizado (Playwright) sobre un servidor local, 39 comprobaciones, todas correctas:
 sin desbordamiento horizontal a 375, 768 y 1280 px; menú móvil (abrir, cerrar al elegir sección, Escape); todos los enlaces internos con destino y ningún enlace vacío; filtros (6 → 2 → 1 → 6); modal (abrir, Escape, clic afuera, ×, retorno del foco); acordeón (una abierta, cerrar, teclado); «Consultar» preselecciona servicio; formulario (errores en vacío, correo y teléfono inválidos, política obligatoria, botón desactivado durante el envío, mensaje honesto de demostración); enlace de WhatsApp; contadores llegan al valor final; Tab inicial va a «Saltar al contenido»; imágenes con alt; campos con etiqueta; un solo h1; la política lee los datos de `data.js`; cero errores de consola y cero archivos rotos.
 
 **No probado:** Safari y Firefox reales, celulares físicos, lectores de pantalla (NVDA, VoiceOver), envío real a Formspree o Netlify Forms, y publicación real en Netlify.
 Prueba manual sugerida: abrir en un celular, recorrer el menú, filtrar proyectos, abrir y cerrar un proyecto, abrir preguntas, enviar el formulario vacío y luego lleno, y navegar toda la página solo con Tab, Enter y Escape.
+
+## Pruebas de la etapa 2 (1-dic-2026)
+
+Misma batería automática en Chromium (Playwright), 45 comprobaciones, todas correctas, más estas nuevas: el proyecto destacado cambia con el filtro; todas las imágenes cargan; modo `whatsapp` (se interceptó la apertura: abre wa.me con el mensaje y no envía nada); modo `endpoint` con un servidor **simulado** (muestra «Mensaje recibido») y sin endpoint (muestra «No se pudo enviar»). También se revisaron capturas a 375 px y 1440 px (página completa, menú móvil abierto y modal).
+Sigue sin probarse: Safari, Firefox, celulares físicos, lectores de pantalla, Formspree o Netlify Forms reales y la publicación en Netlify.

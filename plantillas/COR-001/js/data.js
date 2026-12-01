@@ -48,25 +48,39 @@ const SITE_DATA = {
     sector: 'Consultoría en tecnología y transformación digital para pymes',
     anioFundacion: 2016,
     // Ruta a un logo (svg/png). Vacío = se muestra el nombre comercial como texto.
-    logo: 'assets/icons/logo-demo.svg',
+    // Vacío = logotipo tipográfico (símbolo + nombre corto). Ruta = imagen propia del cliente.
+    logo: '',
     logoAlt: 'Logotipo de Cumbrera Soluciones Digitales',
+    nombreCorto: 'Cumbrera',
     descripcionCorta: 'Ayudamos a pequeñas y medianas empresas colombianas a ordenar sus procesos y a usar la tecnología para vender y trabajar mejor.'
   },
 
   /* ---------- Sección principal (hero) ---------- */
   hero: {
+    antetitulo: 'Consultoría digital para pymes · Pereira, Colombia',
     titulo: 'Tecnología que su empresa sí puede usar',
     descripcion: 'Somos una consultora de Pereira que acompaña a pymes de todo el país en su paso a lo digital: procesos, software a la medida, datos y capacitación de equipos.',
     propuestaValor: 'Diagnóstico claro, soluciones del tamaño de su empresa y acompañamiento hasta que su equipo las use solo.',
     botonServicios: 'Conocer los servicios',
     botonContacto: 'Hablar con un consultor',
-    imagen: 'assets/images/hero-demo.svg',
-    imagenAlt: 'Ilustración demostrativa: equipo de trabajo revisando un tablero de indicadores'
+    imagen: 'assets/images/hero-cumbrera.svg',
+    imagenAlt: 'Ilustración: cordillera andina con una línea de crecimiento de datos',
+    // Tres pasos que se muestran sobre la imagen principal
+    pasos: ['Diagnóstico', 'Implementación', 'Acompañamiento']
   },
 
   /* ---------- Sobre nosotros ---------- */
   nosotros: {
     presentacion: 'Cumbrera es un equipo de ingenieros, analistas y formadores que entiende cómo funciona una pyme: poco tiempo, presupuesto ajustado y la necesidad de resultados concretos.',
+    imagen: 'assets/images/nosotros-topografia.svg',
+    imagenAlt: 'Ilustración: mapa topográfico con un punto de llegada marcado',
+    // Línea de tiempo (año + hecho)
+    hitos: [
+      { anio: '2016', texto: 'Nace en Pereira para llevar orden digital a los negocios de la región.' },
+      { anio: '2019', texto: 'Abre la línea de software a la medida.' },
+      { anio: '2022', texto: 'Suma la línea de analítica de datos.' },
+      { anio: 'Hoy', texto: 'Trabajo presencial en el Eje Cafetero y virtual en todo el país.' }
+    ],
     historia: [
       'Nacimos en 2016 en Pereira, cuando tres ingenieros decidieron ayudar a los negocios de la región que querían dejar las hojas de cálculo sueltas y los procesos en papel.',
       'En 2019 abrimos la línea de software a la medida y en 2022 la de analítica de datos. Hoy trabajamos de forma presencial en el Eje Cafetero y de forma virtual con empresas de todo el país.'
@@ -101,6 +115,7 @@ const SITE_DATA = {
   servicios: [
     {
       id: 'diagnostico',
+      icono: 'lupa',   // lupa | codigo | grafico | engranaje | personas | escudo | chat
       nombre: 'Diagnóstico digital',
       descripcion: 'Revisamos cómo trabaja hoy su empresa: procesos, herramientas, datos y equipo.',
       beneficio: 'Sabrá exactamente qué mejorar primero y cuánto le costaría.',
@@ -108,6 +123,7 @@ const SITE_DATA = {
     },
     {
       id: 'software',
+      icono: 'codigo',   // lupa | codigo | grafico | engranaje | personas | escudo | chat
       nombre: 'Software a la medida',
       descripcion: 'Desarrollamos aplicaciones web para inventarios, pedidos, cotizaciones o atención de clientes.',
       beneficio: 'Una herramienta hecha para su forma de trabajar, sin pagar funciones que no usa.',
@@ -115,6 +131,7 @@ const SITE_DATA = {
     },
     {
       id: 'datos',
+      icono: 'grafico',   // lupa | codigo | grafico | engranaje | personas | escudo | chat
       nombre: 'Analítica de datos',
       descripcion: 'Organizamos su información y construimos tableros de indicadores para tomar decisiones.',
       beneficio: 'Ventas, costos e inventarios a la vista, actualizados y en un solo lugar.',
@@ -122,6 +139,7 @@ const SITE_DATA = {
     },
     {
       id: 'procesos',
+      icono: 'engranaje',   // lupa | codigo | grafico | engranaje | personas | escudo | chat
       nombre: 'Automatización de procesos',
       descripcion: 'Conectamos herramientas y eliminamos tareas repetitivas como reportes, recordatorios o facturación.',
       beneficio: 'Menos errores y más horas de su equipo para tareas que generan valor.',
@@ -129,6 +147,7 @@ const SITE_DATA = {
     },
     {
       id: 'capacitacion',
+      icono: 'personas',   // lupa | codigo | grafico | engranaje | personas | escudo | chat
       nombre: 'Capacitación de equipos',
       descripcion: 'Talleres prácticos en herramientas digitales, trabajo colaborativo y seguridad de la información.',
       beneficio: 'Su equipo adopta la tecnología con confianza y sin depender de terceros.',
@@ -149,8 +168,8 @@ const SITE_DATA = {
       descripcion: 'Aplicación web para que los vendedores registren pedidos desde el celular.',
       detalle: 'Reemplazó el registro en papel. Incluye catálogo con precios por zona, historial por cliente y exportación a la contabilidad.',
       resultados: ['Pedidos registrados el mismo día', 'Menos errores de digitación', '12 vendedores capacitados'],
-      imagen: '',
-      imagenAlt: ''
+      imagen: 'assets/images/proyectos/pedidos-distribuidora.svg',
+      imagenAlt: 'Ilustración del proyecto'
     },
     {
       id: 'p2',
@@ -161,8 +180,8 @@ const SITE_DATA = {
       descripcion: 'Tablero de indicadores con ventas, márgenes e inventario por sede.',
       detalle: 'Se unificaron los datos de cuatro sedes en un solo tablero que se actualiza cada noche.',
       resultados: ['Información de 4 sedes en un solo lugar', 'Reporte semanal automático'],
-      imagen: '',
-      imagenAlt: ''
+      imagen: 'assets/images/proyectos/tablero-ferreterias.svg',
+      imagenAlt: 'Ilustración del proyecto'
     },
     {
       id: 'p3',
@@ -173,8 +192,8 @@ const SITE_DATA = {
       descripcion: 'Automatización del envío de facturas y recordatorios de pago.',
       detalle: 'Las facturas se generan al cerrar cada orden de servicio y los recordatorios salen por correo según la fecha de vencimiento.',
       resultados: ['Facturas enviadas el mismo día del servicio', 'Seguimiento de cartera ordenado'],
-      imagen: '',
-      imagenAlt: ''
+      imagen: 'assets/images/proyectos/facturacion-automatica.svg',
+      imagenAlt: 'Ilustración del proyecto'
     },
     {
       id: 'p4',
@@ -185,8 +204,8 @@ const SITE_DATA = {
       descripcion: 'Ciclo de talleres para personal administrativo.',
       detalle: 'Seis talleres prácticos sobre hojas de cálculo, trabajo en la nube y seguridad básica de la información.',
       resultados: ['30 personas formadas', 'Guías de consulta entregadas'],
-      imagen: '',
-      imagenAlt: ''
+      imagen: 'assets/images/proyectos/capacitacion-cooperativa.svg',
+      imagenAlt: 'Ilustración del proyecto'
     },
     {
       id: 'p5',
@@ -197,8 +216,8 @@ const SITE_DATA = {
       descripcion: 'Portal web para agendar citas y consultar historiales.',
       detalle: 'Los dueños de mascotas agendan en línea y reciben recordatorios. El equipo ve la agenda del día en una sola pantalla.',
       resultados: ['Agenda en línea las 24 horas', 'Recordatorios automáticos de citas'],
-      imagen: '',
-      imagenAlt: ''
+      imagen: 'assets/images/proyectos/citas-veterinaria.svg',
+      imagenAlt: 'Ilustración del proyecto'
     },
     {
       id: 'p6',
@@ -209,22 +228,22 @@ const SITE_DATA = {
       descripcion: 'Modelo de datos y alertas de inventario de materias primas.',
       detalle: 'Se organizaron referencias de telas e insumos y se crearon alertas cuando un insumo baja del mínimo.',
       resultados: ['Alertas de inventario mínimo', 'Referencias unificadas'],
-      imagen: '',
-      imagenAlt: ''
+      imagen: 'assets/images/proyectos/inventario-confeccion.svg',
+      imagenAlt: 'Ilustración del proyecto'
     }
   ],
 
   /* ---------- Equipo (PERSONAS FICTICIAS) ----------
-     foto: ruta opcional. Vacío = se muestran las iniciales. */
+     foto: ruta opcional (retratos ILUSTRADOS de muestra). Vacío = se muestran las iniciales. */
   equipo: [
     { nombre: 'Mariana Ocampo Ruiz', cargo: 'Gerente general', especialidad: 'Estrategia y gestión de proyectos',
-      descripcion: 'Ingeniera industrial. Lidera la relación con los clientes y la planeación de cada proyecto.', foto: '' },
+      descripcion: 'Ingeniera industrial. Lidera la relación con los clientes y la planeación de cada proyecto.', foto: 'assets/images/equipo/mariana-ocampo.svg' },
     { nombre: 'Julián Arango Pérez', cargo: 'Director de tecnología', especialidad: 'Desarrollo de software',
-      descripcion: 'Ingeniero de sistemas. Diseña la arquitectura de las aplicaciones a la medida.', foto: '' },
+      descripcion: 'Ingeniero de sistemas. Diseña la arquitectura de las aplicaciones a la medida.', foto: 'assets/images/equipo/julian-arango.svg' },
     { nombre: 'Daniela Restrepo Gil', cargo: 'Líder de analítica', especialidad: 'Datos e indicadores',
-      descripcion: 'Estadística. Convierte la información de las empresas en tableros útiles.', foto: '' },
+      descripcion: 'Estadística. Convierte la información de las empresas en tableros útiles.', foto: 'assets/images/equipo/daniela-restrepo.svg' },
     { nombre: 'Camilo Henao Ríos', cargo: 'Coordinador de formación', especialidad: 'Capacitación y adopción',
-      descripcion: 'Licenciado en educación. Diseña los talleres y acompaña a los equipos de los clientes.', foto: '' }
+      descripcion: 'Licenciado en educación. Diseña los talleres y acompaña a los equipos de los clientes.', foto: 'assets/images/equipo/camilo-henao.svg' }
   ],
 
   /* ---------- Testimonios (DEMOSTRATIVOS, no son opiniones reales) ---------- */
