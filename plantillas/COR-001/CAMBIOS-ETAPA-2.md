@@ -24,7 +24,7 @@ Todo lo de la etapa 1: datos centralizados en `data.js`, render dinámico, ancla
 - Los mensajes del formulario ahora tienen título y cuerpo (más claros), sin cambiar lo que dicen en cada modo.
 
 ## Pruebas ejecutadas
-Ver `FICHA-TECNICA.md`: 45 comprobaciones automáticas en Chromium, todas correctas, y revisión de capturas a 375 y 1440 px.
+Ver `FICHA-TECNICA.md`: 44 comprobaciones automáticas en Chromium, todas correctas, y revisión de capturas a 375 y 1440 px.
 
 ## Limitaciones pendientes
 - **No hay fotografías reales.** Los bancos de fotos y el generador de imágenes no estaban disponibles desde el entorno de trabajo; se usaron ilustraciones propias. Para una demo más fotográfica hay que agregar fotos con licencia (ver README).

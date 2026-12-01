@@ -45,5 +45,5 @@ Prueba manual sugerida: abrir en un celular, recorrer el menú, filtrar proyecto
 
 ## Pruebas de la etapa 2 (1-dic-2026)
 
-Misma batería automática en Chromium (Playwright), 45 comprobaciones, todas correctas, más estas nuevas: el proyecto destacado cambia con el filtro; todas las imágenes cargan; modo `whatsapp` (se interceptó la apertura: abre wa.me con el mensaje y no envía nada); modo `endpoint` con un servidor **simulado** (muestra «Mensaje recibido») y sin endpoint (muestra «No se pudo enviar»). También se revisaron capturas a 375 px y 1440 px (página completa, menú móvil abierto y modal).
+Misma batería automática en Chromium (Playwright), 44 comprobaciones, todas correctas, más estas nuevas: el proyecto destacado cambia con el filtro; todas las imágenes cargan; modo `whatsapp` (se interceptó la apertura: abre wa.me con el mensaje y no envía nada); modo `endpoint` con un servidor **simulado** (muestra «Mensaje recibido») y sin endpoint (muestra «No se pudo enviar»). También se revisaron capturas a 375 px y 1440 px (página completa, menú móvil abierto y modal).
 Sigue sin probarse: Safari, Firefox, celulares físicos, lectores de pantalla, Formspree o Netlify Forms reales y la publicación en Netlify.
