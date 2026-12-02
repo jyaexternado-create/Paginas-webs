@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel del vendedor · BRAVA Studio</title>
+  <meta name="description" content="Panel del vendedor de la tienda: pedidos, productos y datos de la tienda.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#211C25">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin">
+  <a class="saltar" href="#admin-principal">Saltar al contenido</a>
+
+  <header class="adm-cab">
+    <div class="adm-cab__fila">
+      <a class="logo logo--claro" data-logo href="index.html">BRAVA<span class="logo__punto">.</span><small>studio</small></a>
+      <span class="adm-cab__titulo">Panel del vendedor</span>
+      <span class="adm-modo" id="adm-modo"></span>
+      <div class="adm-cab__acciones">
+        <a class="adm-enlace" href="index.html" target="_blank" rel="noopener">Ver tienda ↗</a>
+        <button type="button" class="adm-enlace" id="adm-salir" hidden>Salir</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="admin-principal" class="adm-principal">
+    <!-- ENTRAR -->
+    <section class="adm-entrar" id="vista-entrar" aria-labelledby="entrar-titulo" hidden>
+      <div class="adm-tarjeta">
+        <h1 id="entrar-titulo">Panel del vendedor</h1>
+        <p class="adm-suave">Aquí se ven los pedidos, se editan los productos y los datos de la tienda.</p>
+        <div class="adm-nota" id="entrar-demo" hidden>
+          <strong>Modo demostración.</strong> Entra con <code id="demo-correo"></code> y <code id="demo-clave"></code>.
+          Los cambios y pedidos se guardan solo en este navegador. Esta clave de ejemplo no protege nada: para una tienda real se conecta Supabase (ver GUIA-SUPABASE.md).
+        </div>
+        <form id="form-entrar" novalidate>
+          <div class="campo">
+            <label for="entrar-correo">Correo</label>
+            <input id="entrar-correo" type="email" autocomplete="username" required>
+          </div>
+          <div class="campo">
+            <label for="entrar-clave">Contraseña</label>
+            <input id="entrar-clave" type="password" autocomplete="current-password" required>
+          </div>
+          <p class="campo__error" id="entrar-error" role="alert"></p>
+          <button type="submit" class="boton boton--oscuro boton--ancho" id="entrar-boton">Entrar</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- PANEL -->
+    <section id="vista-panel" hidden>
+      <div class="adm-pestanas" role="tablist" aria-label="Secciones del panel">
+        <button type="button" role="tab" id="t-pedidos" aria-controls="tab-pedidos" aria-selected="true">Pedidos <span class="adm-burbuja" id="burbuja-nuevos" hidden></span></button>
+        <button type="button" role="tab" id="t-productos" aria-controls="tab-productos" aria-selected="false" tabindex="-1">Productos</button>
+        <button type="button" role="tab" id="t-tienda" aria-controls="tab-tienda" aria-selected="false" tabindex="-1">Datos de la tienda</button>
+      </div>
+
+      <!-- Pedidos -->
+      <section class="adm-seccion" id="tab-pedidos" role="tabpanel" aria-labelledby="t-pedidos">
+        <ul class="adm-resumen" id="ped-resumen"></ul>
+        <div class="adm-barra">
+          <label class="adm-control"><span>Estado</span>
+            <select id="ped-filtro"><option value="todos">Todos</option></select>
+          </label>
+          <label class="adm-control adm-control--crece"><span>Buscar</span>
+            <input type="search" id="ped-buscar" placeholder="Número, nombre, celular o correo">
+          </label>
+          <button type="button" class="boton boton--contorno boton--pequeno" id="ped-actualizar">Actualizar</button>
+          <button type="button" class="boton boton--contorno boton--pequeno" id="ped-csv">Descargar CSV</button>
+          <button type="button" class="enlace-accion enlace-accion--peligro" id="ped-borrar" hidden>Borrar pedidos de prueba</button>
+        </div>
+        <ul class="adm-pedidos" id="ped-lista"></ul>
+        <div class="vacio" id="ped-vacio" hidden>
+          <h3>No hay pedidos para mostrar</h3>
+          <p id="ped-vacio-texto"></p>
+        </div>
+      </section>
+
+      <!-- Productos -->
+      <section class="adm-seccion" id="tab-productos" role="tabpanel" aria-labelledby="t-productos" hidden>
+        <div class="adm-barra">
+          <label class="adm-control adm-control--crece"><span>Buscar</span>
+            <input type="search" id="prod-buscar" placeholder="Nombre, referencia o categoría">
+          </label>
+          <button type="button" class="boton boton--lima boton--pequeno" id="prod-nuevo">+ Nuevo producto</button>
+        </div>
+        <p class="adm-suave" id="prod-ayuda"></p>
+        <ul class="adm-productos" id="prod-lista"></ul>
+      </section>
+
+      <!-- Datos de la tienda -->
+      <section class="adm-seccion" id="tab-tienda" role="tabpanel" aria-labelledby="t-tienda" hidden>
+        <form id="form-tienda" novalidate>
+          <div id="tienda-campos"></div>
+          <p class="campo__error" id="tienda-error" role="alert"></p>
+          <div class="adm-barra adm-barra--pie">
+            <button type="submit" class="boton boton--oscuro">Guardar cambios</button>
+            <button type="button" class="enlace-accion" id="tienda-restaurar" hidden>Volver a los valores originales</button>
+          </div>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <!-- Editor de producto -->
+  <dialog class="modal adm-dialogo" id="dlg-producto" aria-labelledby="prod-titulo">
+    <form id="form-producto" novalidate>
+      <div class="panel__cabeza">
+        <h2 id="prod-titulo">Producto</h2>
+        <button type="button" class="btn-icono" data-cerrar aria-label="Cerrar sin guardar">
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="adm-editor">
+        <div class="adm-editor__vista">
+          <div class="adm-vista" id="prod-vista"></div>
+          <p class="adm-suave">Vista previa. Sin foto se usa el dibujo de la prenda.</p>
+        </div>
+        <div class="adm-editor__campos" id="prod-campos"></div>
+      </div>
+      <p class="campo__error adm-editor__error" id="prod-error" role="alert"></p>
+      <div class="adm-barra adm-barra--pie adm-editor__pie">
+        <button type="button" class="enlace-accion enlace-accion--peligro" id="prod-eliminar">Eliminar producto</button>
+        <button type="button" class="enlace-accion" data-cerrar>Cancelar</button>
+        <button type="submit" class="boton boton--oscuro">Guardar producto</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="avisos" id="avisos" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/fuente.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/illustrations.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

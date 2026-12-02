@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel administrativo (demostración) · KUBIK Tech</title>
+  <meta name="description" content="Panel administrativo de demostración de la plantilla ECOM-002. Sin acceso protegido: los cambios se guardan solo en este navegador.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#171923">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin">
+  <a class="saltar" href="#adm-contenido">Saltar al contenido</a>
+  <div class="adm-aviso" role="note">
+    <strong>Panel de DEMOSTRACIÓN · sin acceso protegido.</strong>
+    Los cambios se guardan solo en este navegador (localStorage), no se sincronizan entre dispositivos y no llegan a ningún servidor.
+  </div>
+  <header class="adm-cab">
+    <div class="adm-cab__fila">
+      <a class="logo logo--claro" href="index.html" id="adm-logo" aria-label="Ir a la tienda"></a>
+      <span class="adm-cab__titulo">Panel administrativo</span>
+      <span class="etiqueta-demo">Demo</span>
+      <a class="boton boton--borde boton--chico adm-cab__tienda" href="index.html" target="_blank" rel="noopener">Ver tienda</a>
+    </div>
+  </header>
+
+  <!-- Entrada: NO es un inicio de sesión. Solo explica qué es el panel. -->
+  <section class="adm-entrada" id="adm-entrada" aria-labelledby="entrada-titulo">
+    <div class="adm-entrada__caja">
+      <span class="etiqueta-demo">Modo demostración</span>
+      <h1 id="entrada-titulo">Panel administrativo de KUBIK Tech</h1>
+      <p>Este panel sirve para mostrar cómo un comercio gestionaría su tienda. <strong>No tiene usuario ni contraseña porque no protege nada:</strong> cualquiera que lo abra ve lo mismo, y todo lo que cambies queda solo en este navegador.</p>
+      <ul class="lista-check">
+        <li><span aria-hidden="true">✓</span> Crea, edita, oculta productos y cambia precios y existencias.</li>
+        <li><span aria-hidden="true">✓</span> Organiza categorías y ajusta los datos de la tienda.</li>
+        <li><span aria-hidden="true">✓</span> Revisa las compras de demostración y exporta a CSV.</li>
+      </ul>
+      <p class="adm-suave">Para usarlo con un cliente real se necesita un backend con inicio de sesión y permisos (ver DOCUMENTACION-INTEGRACIONES.md).</p>
+      <button type="button" class="boton boton--primario" id="adm-entrar">Entrar a la demostración</button>
+    </div>
+  </section>
+
+  <div class="adm-app" id="adm-app" hidden>
+    <nav class="adm-menu" aria-label="Secciones del panel">
+      <div role="tablist" aria-label="Secciones del panel" aria-orientation="vertical" id="adm-tabs">
+        <button role="tab" id="t-resumen" aria-controls="p-resumen" aria-selected="true" data-icono="grafica">Resumen</button>
+        <button role="tab" id="t-productos" aria-controls="p-productos" aria-selected="false" tabindex="-1" data-icono="caja">Productos</button>
+        <button role="tab" id="t-categorias" aria-controls="p-categorias" aria-selected="false" tabindex="-1" data-icono="etiqueta">Categorías</button>
+        <button role="tab" id="t-pedidos" aria-controls="p-pedidos" aria-selected="false" tabindex="-1" data-icono="carrito">Pedidos demo</button>
+        <button role="tab" id="t-config" aria-controls="p-config" aria-selected="false" tabindex="-1" data-icono="ajustes">Configuración</button>
+      </div>
+    </nav>
+    <main class="adm-principal" id="adm-contenido" tabindex="-1">
+      <section role="tabpanel" id="p-resumen" aria-labelledby="t-resumen" tabindex="0"></section>
+      <section role="tabpanel" id="p-productos" aria-labelledby="t-productos" tabindex="0" hidden></section>
+      <section role="tabpanel" id="p-categorias" aria-labelledby="t-categorias" tabindex="0" hidden></section>
+      <section role="tabpanel" id="p-pedidos" aria-labelledby="t-pedidos" tabindex="0" hidden></section>
+      <section role="tabpanel" id="p-config" aria-labelledby="t-config" tabindex="0" hidden></section>
+    </main>
+  </div>
+
+  <dialog class="adm-dialogo" id="dlg-producto" aria-labelledby="dlg-producto-t">
+    <form method="dialog" id="form-producto" novalidate>
+      <div class="adm-dialogo__cabeza">
+        <h2 id="dlg-producto-t">Producto</h2>
+        <button class="icono-boton" type="button" data-cerrar aria-label="Cerrar sin guardar"></button>
+      </div>
+      <div class="adm-editor">
+        <div class="adm-editor__vista"><div class="adm-vista" id="prod-vista" aria-live="polite"></div><p class="adm-suave">Vista previa del dibujo.</p></div>
+        <div id="prod-campos"></div>
+      </div>
+      <p class="campo__error adm-editor__error" id="prod-error" role="alert"></p>
+      <div class="adm-dialogo__pie">
+        <button type="button" class="boton boton--peligro" id="prod-eliminar">Eliminar producto</button>
+        <span style="flex:1"></span>
+        <button type="button" class="boton boton--borde" data-cerrar>Cancelar</button>
+        <button type="submit" class="boton boton--primario" id="prod-guardar">Guardar producto</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="avisos" class="avisos" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/productos.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/ilustraciones.js"></script>
+  <script src="js/tienda.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

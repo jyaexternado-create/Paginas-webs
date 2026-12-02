@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KUBIK Tech · Tecnología para llevar tus ideas más lejos (demostración)</title>
+  <meta name="description" content="Tienda de tecnología de demostración: smartphones, portátiles, tablets, audio, gaming, monitores, smart home y accesorios, con comparador de especificaciones. Productos y precios ficticios.">
+  <!-- Mientras sea una demostración no se indexa. En una tienda real: quite "noindex",
+       agregue <link rel="canonical" href="https://dominio-real/"> y use la URL completa en og:image. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#171923">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:site_name" content="KUBIK Tech">
+  <meta property="og:title" content="KUBIK Tech · Tecnología para llevar tus ideas más lejos">
+  <meta property="og:description" content="Explora, compara y compra (en demostración) tecnología con fichas técnicas claras.">
+  <meta property="og:image" content="assets/og-kubik.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="saltar" href="#app">Saltar al contenido</a>
+
+  <div class="franja" role="region" aria-label="Avisos de la tienda">
+    <p class="franja__texto" id="franja" aria-live="off"></p>
+  </div>
+
+  <header class="cabecera">
+    <div class="cabecera__fila contenedor">
+      <button class="icono-boton cabecera__menu" type="button" id="abrir-menu" aria-label="Abrir menú" aria-controls="menu-movil" aria-expanded="false"></button>
+      <a class="logo" href="#/" id="logo" aria-label="Ir al inicio"></a>
+      <form class="buscador" id="buscador" role="search" action="#/catalogo">
+        <label class="sr-only" for="buscar">Buscar productos</label>
+        <input id="buscar" name="q" type="search" placeholder="Busca por producto, marca o característica" autocomplete="off" maxlength="80">
+        <button type="submit" class="buscador__boton" aria-label="Buscar"></button>
+      </form>
+      <nav class="acciones" aria-label="Tu cuenta y compras">
+        <a class="accion" href="#/comparar" id="acc-comparar"><span class="accion__icono" data-icono="comparar"></span><span class="accion__texto">Comparar</span><span class="contador" data-contador="comparar" hidden></span></a>
+        <a class="accion" href="#/favoritos" id="acc-favoritos"><span class="accion__icono" data-icono="corazon"></span><span class="accion__texto">Favoritos</span><span class="contador" data-contador="favoritos" hidden></span></a>
+        <a class="accion accion--perfil" href="#/perfil"><span class="accion__icono" data-icono="usuario"></span><span class="accion__texto">Perfil demo</span></a>
+        <a class="accion accion--carrito" href="#/carrito" id="acc-carrito"><span class="accion__icono" data-icono="carrito"></span><span class="accion__texto">Carrito</span><span class="contador" data-contador="carrito" hidden></span></a>
+      </nav>
+    </div>
+    <nav class="categorias-nav" aria-label="Categorías">
+      <ul class="contenedor" id="nav-categorias"></ul>
+    </nav>
+  </header>
+
+  <dialog class="menu-movil" id="menu-movil" aria-labelledby="menu-titulo">
+    <div class="menu-movil__cabeza">
+      <h2 id="menu-titulo">Menú</h2>
+      <button class="icono-boton" type="button" data-cerrar aria-label="Cerrar menú"></button>
+    </div>
+    <nav aria-label="Menú principal">
+      <ul class="menu-movil__lista" id="menu-lista"></ul>
+    </nav>
+  </dialog>
+
+  <main id="app" tabindex="-1">
+    <p class="cargando">Cargando tienda…</p>
+    <noscript><p class="contenedor">Esta tienda necesita JavaScript activado para funcionar.</p></noscript>
+  </main>
+
+  <aside class="barra-comparar" id="barra-comparar" aria-label="Productos para comparar" hidden></aside>
+
+  <footer class="pie">
+    <div class="contenedor pie__rejilla">
+      <div class="pie__marca">
+        <a class="logo logo--claro" href="#/" id="logo-pie" aria-label="Ir al inicio"></a>
+        <p id="pie-eslogan"></p>
+        <p class="pie__demo"><strong>Demostración de JSA Ztudio.</strong> Productos, marcas, precios y existencias ficticios. No se cobra dinero, no se crean pedidos reales y no se envían datos a ningún servidor.</p>
+      </div>
+      <nav aria-labelledby="pie-cat"><h2 id="pie-cat">Categorías</h2><ul id="pie-categorias"></ul></nav>
+      <nav aria-labelledby="pie-ayuda"><h2 id="pie-ayuda">Ayuda</h2>
+        <ul>
+          <li><a href="#/info/preguntas">Preguntas frecuentes</a></li>
+          <li><a href="#/info/envios">Política de envíos</a></li>
+          <li><a href="#/info/cambios">Cambios y devoluciones</a></li>
+          <li><a href="#/info/garantias">Garantías</a></li>
+          <li><a href="#/comparar">Comparador</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="pie-emp"><h2 id="pie-emp">Empresa</h2>
+        <ul>
+          <li><a href="#/info/nosotros">Nosotros</a></li>
+          <li><a href="#/info/contacto">Contacto</a></li>
+          <li><a href="#/info/privacidad">Política de privacidad</a></li>
+          <li><a href="#/info/terminos">Términos y condiciones</a></li>
+          <li><a href="admin.html">Panel administrativo (demo)</a></li>
+        </ul>
+      </nav>
+      <div class="pie__contacto" id="pie-contacto"></div>
+    </div>
+    <div class="contenedor pie__base">
+      <p id="pie-legal"></p>
+      <ul class="pie__redes" id="pie-redes"></ul>
+    </div>
+  </footer>
+
+  <div id="avisos" class="avisos" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/productos.js"></script>
+  <script src="js/contenido.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/ilustraciones.js"></script>
+  <script src="js/tienda.js"></script>
+  <script src="js/componentes.js"></script>
+  <script src="js/vistas.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

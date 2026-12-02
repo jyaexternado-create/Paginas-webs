@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- La tienda usa rutas con # (#/producto/...), que los buscadores tratan como una sola página.
+     Por eso el mapa solo lista la portada. Cambie el dominio de ejemplo por el real antes de publicar. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://ejemplo-dominio.co/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+</urlset>

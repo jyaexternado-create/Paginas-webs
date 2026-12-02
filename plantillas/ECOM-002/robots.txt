@@ -1,0 +1,8 @@
+# Plantilla de demostración: mientras sea demo se pide no indexar (ver también la meta robots).
+# Al publicar una tienda real: cambie "Disallow: /" por "Allow: /" y mantenga el bloqueo del panel.
+User-agent: *
+Disallow: /
+Disallow: /admin.html
+Disallow: /admin
+
+Sitemap: https://ejemplo-dominio.co/sitemap.xml

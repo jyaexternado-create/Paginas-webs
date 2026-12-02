@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Imagen OG</title>
+<!-- Herramienta interna: abre esta página, ajusta a 1200x630 y toma captura para assets/og-kubik.png -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="../css/styles.css">
+<style>
+body{margin:0;width:1200px;height:630px;overflow:hidden;background:#171923;color:#fff;font-family:Inter,sans-serif}
+.og{display:grid;grid-template-columns:560px 1fr;height:100%;align-items:center;padding:0 64px;gap:24px;
+ background:radial-gradient(circle at 80% 30%,rgba(118,87,255,.35),transparent 55%),radial-gradient(circle at 70% 90%,rgba(56,214,197,.25),transparent 50%)}
+.og h1{font-family:'Space Grotesk';font-size:58px;line-height:1.05;margin:28px 0 18px;color:#fff}
+.og h1 em{font-style:normal;color:#38D6C5}
+.og p{font-size:22px;color:#C9CDDB;margin:0}
+.og .logo{font-size:34px}
+.escena{position:relative;height:520px}
+.escena div{position:absolute;border-radius:28px;background:#F3F5FA;padding:18px}
+.escena svg{width:100%;height:100%}
+</style></head><body>
+<div class="og"><div><span class="logo logo--claro" id="l"></span><h1>Tecnología para llevar tus ideas <em>más lejos</em></h1><p>Compara especificaciones y elige con claridad.</p></div>
+<div class="escena" id="e"></div></div>
+<script src="../js/config.js"></script><script src="../js/productos.js"></script><script src="../js/utils.js"></script><script src="../js/ilustraciones.js"></script>
+<script>
+const K=KUBIK, P=(id)=>K.productos.find(p=>p.id===id);
+document.getElementById('l').innerHTML=K.logoHTML(K.config.marca);
+[['KT-PC01',0,40,360,290,'#EDE8FF'],['KT-SP01',270,250,210,250,'#DDF7F3'],['KT-AU02',20,330,220,180,'#E6EAF5']].forEach(([id,x,y,w,h,c])=>{
+ const d=document.createElement('div');d.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${c}`;d.innerHTML=K.ilustrar(P(id));document.getElementById('e').append(d);});
+</script></body></html>
