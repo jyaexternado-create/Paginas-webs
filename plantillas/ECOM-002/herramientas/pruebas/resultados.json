@@ -1,0 +1,667 @@
+{
+  "fecha": "2026-12-02 05:07",
+  "base": "http://localhost:8770/",
+  "resultados": [
+    {
+      "grupo": "A. Carga y vistas",
+      "nombre": "Vista #/ carga con un h1",
+      "estado": "SUPERADA",
+      "ms": 995
+    },
+    {
+      "grupo": "A. Carga y vistas",
+      "nombre": "Vista #/catalogo carga con un h1",
+      "estado": "SUPERADA",
+      "ms": 256
+    },
+    {
+      "grupo": "A. Carga y vistas",
+      "nombre": "Vista #/categoria/smartphones carga con un h1",
+      "estado": "SUPERADA",
+      "ms": 256
+    },
+    {
+      "grupo": "A. Carga y vistas",
+      "nombre": "Vista #/producto/KT-SP01 carga con un h1",
+      "estado": "SUPERADA",
+      "ms": 258
+    },
+    {
+      "grupo": "A. Carga y vistas",
+      "nombre": "Vista #/comparar carga con un h1",
+      "estado": "SUPERADA",
+      "ms": 255
+    },
+    {
+      "grupo": "A. Carga y vistas",
+      "nombre": "Vista #/favoritos carga con un h1",
+      "estado": "SUPERADA",
+      "ms": 256
+    },
+    {
+      "grupo": "A. Carga y vistas",
+      "nombre": "Vista #/carrito carga con un h1",
+      "estado": "SUPERADA",
+      "ms": 256
+    },
+    {
+      "grupo": "A. Carga y vistas",
+      "nombre": "Vista #/checkout carga con un h1",
+      "estado": "SUPERADA",
+      "ms": 256
+    },
+    {
+      "grupo": "A. Carga y vistas",
+      "nombre": "Vista #/perfil carga con un h1",
+      "estado": "SUPERADA",
+      "ms": 258
+    },
+    {
+      "grupo": "A. Carga y vistas",
+      "nombre": "Vista #/info/nosotros carga con un h1",
+      "estado": "SUPERADA",
+      "ms": 255
+    },
+    {
+      "grupo": "A. Carga y vistas",
+      "nombre": "Vista #/info/contacto carga con un h1",
+      "estado": "SUPERADA",
+      "ms": 257
+    },
+    {
+      "grupo": "A. Carga y vistas",
+      "nombre": "Vista #/info/preguntas carga con un h1",
+      "estado": "SUPERADA",
+      "ms": 255
+    },
+    {
+      "grupo": "A. Carga y vistas",
+      "nombre": "Vista #/info/privacidad carga con un h1",
+      "estado": "SUPERADA",
+      "ms": 256
+    },
+    {
+      "grupo": "A. Carga y vistas",
+      "nombre": "Vista #/info/terminos carga con un h1",
+      "estado": "SUPERADA",
+      "ms": 257
+    },
+    {
+      "grupo": "A. Carga y vistas",
+      "nombre": "Vista #/info/envios carga con un h1",
+      "estado": "SUPERADA",
+      "ms": 255
+    },
+    {
+      "grupo": "A. Carga y vistas",
+      "nombre": "Vista #/info/cambios carga con un h1",
+      "estado": "SUPERADA",
+      "ms": 255
+    },
+    {
+      "grupo": "A. Carga y vistas",
+      "nombre": "Vista #/info/garantias carga con un h1",
+      "estado": "SUPERADA",
+      "ms": 255
+    },
+    {
+      "grupo": "A. Carga y vistas",
+      "nombre": "Vista #/no-existe carga con un h1",
+      "estado": "SUPERADA",
+      "ms": 255
+    },
+    {
+      "grupo": "A. Carga y vistas",
+      "nombre": "Hay 8 categorías y al menos 32 productos",
+      "estado": "SUPERADA",
+      "ms": 4
+    },
+    {
+      "grupo": "A. Carga y vistas",
+      "nombre": "Cada producto tiene los campos pedidos y su propio dibujo",
+      "estado": "SUPERADA",
+      "ms": 2
+    },
+    {
+      "grupo": "A. Carga y vistas",
+      "nombre": "Las especificaciones de cada producto pertenecen a su categoría (no se inventan)",
+      "estado": "SUPERADA",
+      "ms": 1
+    },
+    {
+      "grupo": "A. Carga y vistas",
+      "nombre": "Departamentos: 32 + Bogotá D.C.",
+      "estado": "SUPERADA",
+      "ms": 1
+    },
+    {
+      "grupo": "B. Búsqueda, filtros y orden",
+      "nombre": "Buscar por nombre desde el encabezado",
+      "estado": "SUPERADA",
+      "ms": 577
+    },
+    {
+      "grupo": "B. Búsqueda, filtros y orden",
+      "nombre": "Buscar por marca (Sonari) devuelve solo esa marca",
+      "estado": "SUPERADA",
+      "ms": 268
+    },
+    {
+      "grupo": "B. Búsqueda, filtros y orden",
+      "nombre": "Buscar por característica (OLED) encuentra productos",
+      "estado": "SUPERADA",
+      "ms": 257
+    },
+    {
+      "grupo": "B. Búsqueda, filtros y orden",
+      "nombre": "Filtros combinados: categoría + marca + disponibilidad, con conteo correcto",
+      "estado": "SUPERADA",
+      "ms": 266
+    },
+    {
+      "grupo": "B. Búsqueda, filtros y orden",
+      "nombre": "Filtro técnico (memoria RAM) se aplica al marcar la casilla",
+      "estado": "SUPERADA",
+      "ms": 564
+    },
+    {
+      "grupo": "B. Búsqueda, filtros y orden",
+      "nombre": "Chip de filtro se quita y \"Limpiar todos\" limpia",
+      "estado": "SUPERADA",
+      "ms": 738
+    },
+    {
+      "grupo": "B. Búsqueda, filtros y orden",
+      "nombre": "Estado vacío con búsqueda sin resultados",
+      "estado": "SUPERADA",
+      "ms": 255
+    },
+    {
+      "grupo": "B. Búsqueda, filtros y orden",
+      "nombre": "Ordenar por precio-asc",
+      "estado": "SUPERADA",
+      "ms": 259
+    },
+    {
+      "grupo": "B. Búsqueda, filtros y orden",
+      "nombre": "Ordenar por precio-desc",
+      "estado": "SUPERADA",
+      "ms": 256
+    },
+    {
+      "grupo": "B. Búsqueda, filtros y orden",
+      "nombre": "Ordenar por descuento y por novedades no rompe la vista",
+      "estado": "SUPERADA",
+      "ms": 767
+    },
+    {
+      "grupo": "C. Detalle, carrito, favoritos y checkout",
+      "nombre": "Detalle: pestañas, solo specs que aplican y relacionados",
+      "estado": "SUPERADA",
+      "ms": 260
+    },
+    {
+      "grupo": "C. Detalle, carrito, favoritos y checkout",
+      "nombre": "Agregar al carrito desde el detalle y persistir tras recargar",
+      "estado": "SUPERADA",
+      "ms": 826
+    },
+    {
+      "grupo": "C. Detalle, carrito, favoritos y checkout",
+      "nombre": "Cambiar cantidad y respetar el stock disponible",
+      "estado": "SUPERADA",
+      "ms": 551
+    },
+    {
+      "grupo": "C. Detalle, carrito, favoritos y checkout",
+      "nombre": "Cálculo: subtotal, cupón KUBIK10, envío y total con enteros",
+      "estado": "SUPERADA",
+      "ms": 9
+    },
+    {
+      "grupo": "C. Detalle, carrito, favoritos y checkout",
+      "nombre": "Cupón inválido muestra error y no descuenta",
+      "estado": "SUPERADA",
+      "ms": 4
+    },
+    {
+      "grupo": "C. Detalle, carrito, favoritos y checkout",
+      "nombre": "Producto agotado no se puede agregar",
+      "estado": "SUPERADA",
+      "ms": 1
+    },
+    {
+      "grupo": "C. Detalle, carrito, favoritos y checkout",
+      "nombre": "Quitar línea del carrito",
+      "estado": "SUPERADA",
+      "ms": 528
+    },
+    {
+      "grupo": "C. Detalle, carrito, favoritos y checkout",
+      "nombre": "Favoritos: guardar, ver y pasar al carrito",
+      "estado": "SUPERADA",
+      "ms": 868
+    },
+    {
+      "grupo": "C. Detalle, carrito, favoritos y checkout",
+      "nombre": "Checkout: valida campos vacíos e inválidos",
+      "estado": "SUPERADA",
+      "ms": 649
+    },
+    {
+      "grupo": "C. Detalle, carrito, favoritos y checkout",
+      "nombre": "Checkout: paso 2 y volver atrás conserva los datos",
+      "estado": "SUPERADA",
+      "ms": 753
+    },
+    {
+      "grupo": "C. Detalle, carrito, favoritos y checkout",
+      "nombre": "Checkout: no pide datos de tarjeta",
+      "estado": "SUPERADA",
+      "ms": 3
+    },
+    {
+      "grupo": "C. Detalle, carrito, favoritos y checkout",
+      "nombre": "Checkout: confirmación marcada como DEMOSTRACIÓN y registrada solo en el navegador",
+      "estado": "SUPERADA",
+      "ms": 1799
+    },
+    {
+      "grupo": "D. Comparador",
+      "nombre": "Agregar 4 productos y bloquear el quinto",
+      "estado": "SUPERADA",
+      "ms": 2
+    },
+    {
+      "grupo": "D. Comparador",
+      "nombre": "La tabla usa solo specs de la categoría y no inventa valores",
+      "estado": "SUPERADA",
+      "ms": 276
+    },
+    {
+      "grupo": "D. Comparador",
+      "nombre": "\"Solo diferencias\" reduce filas",
+      "estado": "SUPERADA",
+      "ms": 283
+    },
+    {
+      "grupo": "D. Comparador",
+      "nombre": "Quitar un producto y limpiar la comparación",
+      "estado": "SUPERADA",
+      "ms": 477
+    },
+    {
+      "grupo": "E. Panel administrativo demo",
+      "nombre": "El panel se identifica como demostración sin contraseña",
+      "estado": "SUPERADA",
+      "ms": 259
+    },
+    {
+      "grupo": "E. Panel administrativo demo",
+      "nombre": "Editar precio en línea se refleja en la tienda",
+      "estado": "SUPERADA",
+      "ms": 608
+    },
+    {
+      "grupo": "E. Panel administrativo demo",
+      "nombre": "Ocultar producto lo saca de la tienda",
+      "estado": "SUPERADA",
+      "ms": 292
+    },
+    {
+      "grupo": "E. Panel administrativo demo",
+      "nombre": "Crear producto con validación",
+      "estado": "SUPERADA",
+      "ms": 558
+    },
+    {
+      "grupo": "E. Panel administrativo demo",
+      "nombre": "Editar producto existente",
+      "estado": "SUPERADA",
+      "ms": 331
+    },
+    {
+      "grupo": "E. Panel administrativo demo",
+      "nombre": "Cambiar estado de un pedido demo",
+      "estado": "SUPERADA",
+      "ms": 252
+    },
+    {
+      "grupo": "E. Panel administrativo demo",
+      "nombre": "Exportar pedidos a CSV",
+      "estado": "SUPERADA",
+      "ms": 39
+    },
+    {
+      "grupo": "E. Panel administrativo demo",
+      "nombre": "Guardar configuración de la tienda",
+      "estado": "SUPERADA",
+      "ms": 239
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "375px · #/",
+      "estado": "SUPERADA",
+      "ms": 256
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "375px · #/catalogo",
+      "estado": "SUPERADA",
+      "ms": 255
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "375px · #/producto/KT-PC02",
+      "estado": "SUPERADA",
+      "ms": 256
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "375px · #/comparar",
+      "estado": "SUPERADA",
+      "ms": 254
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "375px · #/carrito",
+      "estado": "SUPERADA",
+      "ms": 256
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "375px · #/checkout",
+      "estado": "SUPERADA",
+      "ms": 254
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "375px · #/info/terminos",
+      "estado": "SUPERADA",
+      "ms": 255
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "375px · admin.html",
+      "estado": "SUPERADA",
+      "ms": 198
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "390px · #/",
+      "estado": "SUPERADA",
+      "ms": 255
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "390px · #/catalogo",
+      "estado": "SUPERADA",
+      "ms": 253
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "390px · #/producto/KT-PC02",
+      "estado": "SUPERADA",
+      "ms": 255
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "390px · #/comparar",
+      "estado": "SUPERADA",
+      "ms": 254
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "390px · #/carrito",
+      "estado": "SUPERADA",
+      "ms": 259
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "390px · #/checkout",
+      "estado": "SUPERADA",
+      "ms": 254
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "390px · #/info/terminos",
+      "estado": "SUPERADA",
+      "ms": 254
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "390px · admin.html",
+      "estado": "SUPERADA",
+      "ms": 196
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "768px · #/",
+      "estado": "SUPERADA",
+      "ms": 255
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "768px · #/catalogo",
+      "estado": "SUPERADA",
+      "ms": 253
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "768px · #/producto/KT-PC02",
+      "estado": "SUPERADA",
+      "ms": 255
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "768px · #/comparar",
+      "estado": "SUPERADA",
+      "ms": 254
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "768px · #/carrito",
+      "estado": "SUPERADA",
+      "ms": 255
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "768px · #/checkout",
+      "estado": "SUPERADA",
+      "ms": 254
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "768px · #/info/terminos",
+      "estado": "SUPERADA",
+      "ms": 253
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "768px · admin.html",
+      "estado": "SUPERADA",
+      "ms": 194
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "1280px · #/",
+      "estado": "SUPERADA",
+      "ms": 255
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "1280px · #/catalogo",
+      "estado": "SUPERADA",
+      "ms": 254
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "1280px · #/producto/KT-PC02",
+      "estado": "SUPERADA",
+      "ms": 255
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "1280px · #/comparar",
+      "estado": "SUPERADA",
+      "ms": 256
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "1280px · #/carrito",
+      "estado": "SUPERADA",
+      "ms": 254
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "1280px · #/checkout",
+      "estado": "SUPERADA",
+      "ms": 255
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "1280px · #/info/terminos",
+      "estado": "SUPERADA",
+      "ms": 256
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "1280px · admin.html",
+      "estado": "SUPERADA",
+      "ms": 199
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "1440px · #/",
+      "estado": "SUPERADA",
+      "ms": 254
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "1440px · #/catalogo",
+      "estado": "SUPERADA",
+      "ms": 254
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "1440px · #/producto/KT-PC02",
+      "estado": "SUPERADA",
+      "ms": 254
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "1440px · #/comparar",
+      "estado": "SUPERADA",
+      "ms": 255
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "1440px · #/carrito",
+      "estado": "SUPERADA",
+      "ms": 256
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "1440px · #/checkout",
+      "estado": "SUPERADA",
+      "ms": 258
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "1440px · #/info/terminos",
+      "estado": "SUPERADA",
+      "ms": 254
+    },
+    {
+      "grupo": "F. Responsive (sin scroll horizontal)",
+      "nombre": "1440px · admin.html",
+      "estado": "SUPERADA",
+      "ms": 207
+    },
+    {
+      "grupo": "G. Calidad y accesibilidad",
+      "nombre": "Enlaces internos (#/) apuntan a rutas existentes",
+      "estado": "SUPERADA",
+      "ms": 6135
+    },
+    {
+      "grupo": "G. Calidad y accesibilidad",
+      "nombre": "Archivos enlazados (admin, favicon, OG, robots, sitemap, 404) existen",
+      "estado": "SUPERADA",
+      "ms": 36
+    },
+    {
+      "grupo": "G. Calidad y accesibilidad",
+      "nombre": "Enlace \"Saltar al contenido\" es el primer foco y lleva al contenido",
+      "estado": "SUPERADA",
+      "ms": 537
+    },
+    {
+      "grupo": "G. Calidad y accesibilidad",
+      "nombre": "Los botones de acción tienen nombre accesible",
+      "estado": "SUPERADA",
+      "ms": 272
+    },
+    {
+      "grupo": "G. Calidad y accesibilidad",
+      "nombre": "Las imágenes y SVG decorativos no ensucian el lector de pantalla",
+      "estado": "SUPERADA",
+      "ms": 4
+    },
+    {
+      "grupo": "G. Calidad y accesibilidad",
+      "nombre": "El foco con teclado es visible (outline) en los primeros 15 elementos",
+      "estado": "SUPERADA",
+      "ms": 436
+    },
+    {
+      "grupo": "G. Calidad y accesibilidad",
+      "nombre": "Escape cierra el menú móvil y devuelve el foco",
+      "estado": "SUPERADA",
+      "ms": 910
+    },
+    {
+      "grupo": "G. Calidad y accesibilidad",
+      "nombre": "Pestañas del panel se manejan con flechas",
+      "estado": "SUPERADA",
+      "ms": 117
+    },
+    {
+      "grupo": "G. Calidad y accesibilidad",
+      "nombre": "Movimiento reducido: no hay animaciones largas",
+      "estado": "SUPERADA",
+      "ms": 603
+    },
+    {
+      "grupo": "G. Calidad y accesibilidad",
+      "nombre": "Sin errores de JavaScript, de consola ni recursos rotos en toda la corrida",
+      "estado": "SUPERADA",
+      "ms": 1
+    },
+    {
+      "grupo": "H. No automatizado",
+      "nombre": "Lectores de pantalla reales (NVDA, VoiceOver)",
+      "estado": "NO EJECUTADA",
+      "detalle": "requiere prueba manual"
+    },
+    {
+      "grupo": "H. No automatizado",
+      "nombre": "Safari / iOS y Firefox",
+      "estado": "NO EJECUTADA",
+      "detalle": "solo se probó con Chromium"
+    },
+    {
+      "grupo": "H. No automatizado",
+      "nombre": "Conexión real a Supabase o pasarela de pagos",
+      "estado": "NO EJECUTADA",
+      "detalle": "la plantilla no está conectada; el SQL se probó aparte en Postgres local con autenticación simulada"
+    },
+    {
+      "grupo": "H. No automatizado",
+      "nombre": "Despliegue en Netlify (encabezados y CSP en vivo)",
+      "estado": "NO EJECUTADA",
+      "detalle": "no hay acceso a Netlify desde este entorno"
+    }
+  ],
+  "errores": []
+}
