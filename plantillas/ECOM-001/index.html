@@ -10,6 +10,13 @@
   <meta property="og:title" content="BRAVA Studio · Tienda demostrativa">
   <meta property="og:description" content="Plantilla de tienda virtual de moda con carrito, favoritos y checkout de demostración.">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:image" content="assets/og-brava.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light">
+  <!-- Al publicar la tienda real: agregue <link rel="canonical" href="https://SU-DOMINIO/"> y use la URL completa en og:image. -->
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +37,7 @@
       <button type="button" class="btn-icono cabecera__menu" id="btn-menu" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menú">
         <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
       </button>
-      <a class="logo" href="#inicio" aria-label="BRAVA Studio, inicio">BRAVA<span class="logo__punto">.</span><small>studio</small></a>
+      <a class="logo" data-logo href="#inicio" aria-label="BRAVA Studio, inicio">BRAVA<span class="logo__punto">.</span><small>studio</small></a>
       <nav class="nav" id="nav-principal" aria-label="Principal">
         <ul>
           <li><a href="#inicio">Inicio</a></li>
@@ -75,24 +82,16 @@
             <a class="boton boton--lima" id="hero-boton" href="#tienda">Explorar la colección <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <a class="boton boton--contorno" href="#colecciones">Ver colecciones</a>
           </div>
-          <ul class="hero__datos">
-            <li><strong>20</strong> prendas</li>
-            <li><strong>3</strong> colecciones</li>
-            <li><strong>XS–XL</strong> sin género</li>
-          </ul>
+          <ul class="hero__datos" id="hero-datos"></ul>
         </div>
         <div class="hero__arte" id="hero-arte"></div>
       </div>
-      <div class="cinta" aria-hidden="true"><div class="cinta__pista"><span>Nueva colección Lima Ácida ✦ Hecho en Colombia ✦ Sin género ✦ Edición limitada ✦ </span><span>Nueva colección Lima Ácida ✦ Hecho en Colombia ✦ Sin género ✦ Edición limitada ✦ </span></div></div>
+      <div class="cinta" aria-hidden="true"><div class="cinta__pista" id="cinta-pista"></div></div>
     </section>
 
     <!-- BENEFICIOS -->
     <section class="beneficios" aria-label="Beneficios de compra (demostrativos)">
-      <ul class="contenedor beneficios__lista">
-        <li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span><strong>Envío gratis</strong> desde $250.000*</span></li>
-        <li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg><span><strong>Cambios gratis</strong> durante 30 días*</span></li>
-        <li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Pago contra entrega</strong> en ciudades principales*</span></li>
-      </ul>
+      <ul class="contenedor beneficios__lista" id="beneficios-lista"></ul>
       <p class="contenedor beneficios__nota">*Condiciones de ejemplo de esta demostración.</p>
     </section>
 
@@ -102,6 +101,11 @@
         <div class="seccion__cabeza">
           <p class="antetitulo">Tienda</p>
           <h2 class="seccion__titulo" id="tienda-titulo">Todo el catálogo</h2>
+          <ol class="como-comprar" aria-label="Cómo comprar">
+            <li><span>1</span> Elige la prenda, su color y su talla</li>
+            <li><span>2</span> Añádela al carrito</li>
+            <li><span>3</span> Finaliza la compra en 3 pasos (demostración)</li>
+          </ol>
         </div>
 
         <div class="tienda__barra">
@@ -198,7 +202,7 @@
   <footer class="pie" id="contacto">
     <div class="contenedor pie__rejilla">
       <div class="pie__marca">
-        <a class="logo logo--claro" href="#inicio">BRAVA<span class="logo__punto">.</span><small>studio</small></a>
+        <a class="logo logo--claro" data-logo href="#inicio">BRAVA<span class="logo__punto">.</span><small>studio</small></a>
         <p>Ropa con carácter para la calle. Marca ficticia creada para demostrar una tienda virtual.</p>
       </div>
       <nav aria-label="Navegación del pie">
@@ -237,7 +241,7 @@
   <!-- Carrito -->
   <dialog class="panel" id="panel-carrito" aria-labelledby="carrito-titulo">
     <div class="panel__cabeza">
-      <h2 id="carrito-titulo">Tu carrito <span id="carrito-titulo-cantidad"></span></h2>
+      <h2 id="carrito-titulo" tabindex="-1">Tu carrito <span id="carrito-titulo-cantidad"></span></h2>
       <button type="button" class="btn-icono" data-cerrar aria-label="Cerrar carrito">
         <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
@@ -258,8 +262,8 @@
     <div class="panel__pie" id="carrito-pie">
       <dl class="totales">
         <div><dt>Subtotal</dt><dd id="carrito-subtotal"></dd></div>
-        <div id="carrito-ahorro-fila"><dt>Ahorro</dt><dd id="carrito-ahorro" class="totales__ahorro"></dd></div>
-        <div><dt>Envío</dt><dd id="carrito-envio"></dd></div>
+        <div id="carrito-ahorro-fila"><dt>Ahorras (ya incluido)</dt><dd id="carrito-ahorro" class="totales__ahorro"></dd></div>
+        <div><dt>Envío estándar</dt><dd id="carrito-envio"></dd></div>
         <div class="totales__total"><dt>Total estimado</dt><dd id="carrito-total"></dd></div>
       </dl>
       <button type="button" class="boton boton--lima boton--ancho" id="carrito-pagar">Finalizar compra (demo)</button>
@@ -273,7 +277,7 @@
   <!-- Favoritos -->
   <dialog class="panel" id="panel-favoritos" aria-labelledby="favoritos-titulo">
     <div class="panel__cabeza">
-      <h2 id="favoritos-titulo">Favoritos</h2>
+      <h2 id="favoritos-titulo" tabindex="-1">Favoritos</h2>
       <button type="button" class="btn-icono" data-cerrar aria-label="Cerrar favoritos">
         <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
@@ -362,7 +366,8 @@
         </section>
 
         <section data-paso="3" hidden>
-          <h3 tabindex="-1">Pago (ilustrativo)</h3>
+          <h3 tabindex="-1">Revisa y paga (ilustrativo)</h3>
+          <div class="revision" id="co-revision"></div>
           <fieldset class="opciones" id="co-pagos"><legend>Método de pago</legend></fieldset>
           <p class="checkout__nota">En una tienda real, el pago se hace en la página segura de una pasarela (por ejemplo Wompi, ePayco o Mercado Pago). Esta demostración no se conecta a ninguna.</p>
           <div class="campo campo--check">
@@ -381,6 +386,7 @@
         <ul class="resumen" id="co-resumen-lista"></ul>
         <dl class="totales">
           <div><dt>Subtotal</dt><dd id="co-subtotal"></dd></div>
+          <div id="co-ahorro-fila"><dt>Ahorras (ya incluido)</dt><dd id="co-ahorro" class="totales__ahorro"></dd></div>
           <div><dt>Envío</dt><dd id="co-envio"></dd></div>
           <div class="totales__total"><dt>Total simulado</dt><dd id="co-total"></dd></div>
         </dl>

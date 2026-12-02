@@ -25,11 +25,15 @@ window.Brava = window.Brava || {};
     document.querySelectorAll('dialog').forEach((d) => {
       d.addEventListener('close', () => {
         if (!document.querySelector('dialog[open]')) document.body.classList.remove('sin-scroll');
+        if (d.id === 'panel-detalle' && /^#p\//.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
         const o = origenFoco.get(d);
         if (o && document.contains(o) && typeof o.focus === 'function') o.focus();
       });
       // Clic fuera del contenido (en el fondo) cierra el panel.
-      d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+      // (Solo si el clic empezó y terminó en el fondo: arrastrar para seleccionar texto no lo cierra).
+      let inicio = null;
+      d.addEventListener('pointerdown', (e) => { inicio = e.target; });
+      d.addEventListener('click', (e) => { if (e.target === d && inicio === d) d.close(); });
       d.querySelectorAll('[data-cerrar]').forEach((b) => b.addEventListener('click', () => d.close()));
     });
   }
@@ -39,7 +43,7 @@ window.Brava = window.Brava || {};
     // Franja promocional: rota los mensajes (se detiene con movimiento reducido).
     if (!T.config.modoDemostracion) document.querySelector('.franja__demo').hidden = true;
     const franja = $('franja-texto');
-    const mensajes = T.marca.franja;
+    const mensajes = T.marca.franja.map(B.plantilla);
     let i = 0;
     franja.textContent = mensajes[0];
     if (!B.reducirMovimiento && mensajes.length > 1) {
@@ -94,6 +98,20 @@ window.Brava = window.Brava || {};
     sombra();
   }
 
+  /* =================== MARCA (logo, beneficios, cinta) =================== */
+  function prepararMarca() {
+    const L = T.marca.logo;
+    document.querySelectorAll('[data-logo]').forEach((a) => {
+      a.setAttribute('aria-label', `${T.marca.nombre}, inicio`);
+      if (L.imagen) a.replaceChildren(el('img', { src: L.imagen, alt: T.marca.nombre, class: 'logo__img' }));
+      else a.replaceChildren(L.texto, el('span', { class: 'logo__punto', text: '.' }), L.sufijo ? el('small', { text: L.sufijo }) : null);
+    });
+    $('beneficios-lista').replaceChildren(...T.marca.beneficios.map((b) => el('li', {},
+      B.iconoEl(b.icono), el('span', {}, el('strong', { text: b.titulo }), ` ${B.plantilla(b.texto)}`))));
+    const frase = `${T.marca.cinta.join(' ✦ ')} ✦ `;
+    $('cinta-pista').replaceChildren(el('span', { text: frase }), el('span', { text: frase }));
+  }
+
   /* =================== HERO Y COLECCIONES =================== */
   function prepararHero() {
     const h = T.marca.hero;
@@ -102,7 +120,11 @@ window.Brava = window.Brava || {};
     $('hero-texto').textContent = h.texto;
     $('hero-boton').firstChild.textContent = `${h.boton} `;
     // Composición: tres prendas destacadas de la colección más reciente.
-    const destacados = ['BRV-005', 'BRV-001', 'BRV-009'].map(B.producto).filter(Boolean);
+    $('hero-datos').replaceChildren(
+      el('li', {}, el('strong', { text: T.productos.length }), ' prendas'),
+      el('li', {}, el('strong', { text: T.colecciones.length }), ' colecciones'),
+      el('li', {}, el('strong', { text: T.categorias.length }), ' categorías'));
+    const destacados = (h.productos || []).map(B.producto).filter(Boolean).slice(0, 3);
     $('hero-arte').replaceChildren(...destacados.map((p, i) => el('button', {
       type: 'button', class: `hero__prenda hero__prenda--${i + 1}`, 'aria-label': `Ver ${p.nombre}`,
       html: B.ilustracion(p, p.colores[0]), onclick: () => B.abrirDetalle(p.id)
@@ -134,7 +156,7 @@ window.Brava = window.Brava || {};
   const filtrosVacios = () => ({ busqueda: '', categoria: 'todas', tallas: new Set(), colores: new Set(), precio: 'todos', coleccion: null });
   const estado = { ...filtrosVacios(), orden: 'relevancia' };
   const normalizar = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-  const TODAS_TALLAS = ['XS', 'S', 'M', 'L', 'XL', '28', '30', '32', '34', 'Única'];
+  const posTalla = (t) => { const i = T.ordenTallas.indexOf(t); return i === -1 ? 999 : i; };
 
   function filtrar() {
     const q = normalizar(estado.busqueda);
@@ -148,7 +170,7 @@ window.Brava = window.Brava || {};
       if (estado.coleccion && p.coleccion !== estado.coleccion) return false;
       if (estado.tallas.size && !p.tallas.some((t) => estado.tallas.has(t))) return false;
       if (estado.colores.size && !p.colores.some((c) => estado.colores.has(c))) return false;
-      if (p.precio < rango.min || p.precio > rango.max) return false;
+      if ((rango.min > 0 && p.precio <= rango.min) || p.precio > rango.max) return false;
       return true;
     });
     const ordenes = {
@@ -178,7 +200,7 @@ window.Brava = window.Brava || {};
     const directo = p.tallas.length === 1 && p.colores.length === 1;
     return el('li', { class: `tarjeta${agotado ? ' tarjeta--agotada' : ''}`, style: `--tono:${B.coleccion(p.coleccion).tono}` },
       el('div', { class: 'tarjeta__media' },
-        el('button', { type: 'button', class: 'tarjeta__ver', 'aria-label': `Ver detalle de ${p.nombre}`, html: B.ilustracion(p, p.colores[0]), onclick: () => B.abrirDetalle(p.id) }),
+        el('button', { type: 'button', class: 'tarjeta__ver', tabindex: '-1', 'aria-hidden': 'true', html: B.ilustracion(p, p.colores[0]), onclick: () => B.abrirDetalle(p.id) }),
         el('ul', { class: 'tarjeta__etiquetas' }, ...etiquetasDe(p).map(([t, c]) => el('li', { class: `etiqueta etiqueta--${c}` }, t))),
         B.botonFavorito(p)),
       el('div', { class: 'tarjeta__cuerpo' },
@@ -209,7 +231,7 @@ window.Brava = window.Brava || {};
 
   function pintarChips() {
     const chips = [];
-    const quitar = (texto, accion) => chips.push(el('li', {}, el('button', { type: 'button', class: 'chip', 'aria-label': `Quitar filtro ${texto}`, onclick: () => { accion(); sincronizarFormulario(); pintarCatalogo(); } },
+    const quitar = (texto, accion) => chips.push(el('li', {}, el('button', { type: 'button', class: 'chip', 'aria-label': `Quitar filtro ${texto}`, onclick: () => { accion(); sincronizarFormulario(); pintarCatalogo(); $('resultado-cantidad').focus(); } },
       texto, el('span', { 'aria-hidden': 'true', text: ' ×' }))));
     if (estado.busqueda) quitar(`“${estado.busqueda}”`, () => { estado.busqueda = ''; $('buscar').value = ''; });
     if (estado.coleccion) quitar(`Colección ${B.coleccion(estado.coleccion).nombre}`, () => { estado.coleccion = null; });
@@ -227,7 +249,7 @@ window.Brava = window.Brava || {};
     const grupo = (titulo, ...hijos) => el('fieldset', { class: 'filtro' }, el('legend', { class: 'filtro__titulo', text: titulo }), ...hijos);
     const opcion = (tipo, nombre, valor, texto, extra = {}) => el('label', { class: `filtro__opcion${extra.clase ? ` ${extra.clase}` : ''}`, style: extra.style || null },
       el('input', { type: tipo, name: nombre, value: valor }), el('span', { text: texto }));
-    const tallasUsadas = TODAS_TALLAS.filter((t) => T.productos.some((p) => p.tallas.includes(t)));
+    const tallasUsadas = [...new Set(T.productos.flatMap((p) => p.tallas))].sort((a, b) => posTalla(a) - posTalla(b));
     const coloresUsados = Object.keys(T.colores).filter((c) => T.productos.some((p) => p.colores.includes(c)));
     $('filtros-form').replaceChildren(
       grupo('Categoría', opcion('radio', 'categoria', 'todas', 'Todas'), ...T.categorias.map((c) => opcion('radio', 'categoria', c.id, c.nombre))),
@@ -371,7 +393,7 @@ window.Brava = window.Brava || {};
             el('details', {}, el('summary', {}, 'Envíos'),
               el('p', { text: `Envío estándar de 3 a 5 días hábiles (${B.cop(T.config.metodosEntrega[0].costo)}). Gratis desde ${B.cop(T.config.envioGratisDesde)}. Condiciones demostrativas.` })),
             el('details', {}, el('summary', {}, 'Cambios y devoluciones'),
-              el('p', { text: 'Cambios gratis durante 30 días si la prenda no se ha usado y conserva sus etiquetas. Condición demostrativa: cada tienda define la suya según el Estatuto del Consumidor (Ley 1480 de 2011).' }))))),
+              el('p', { text: `Cambios gratis durante ${T.config.diasCambio} días si la prenda no se ha usado y conserva sus etiquetas. Condición demostrativa: cada tienda define la suya según el Estatuto del Consumidor (Ley 1480 de 2011).` }))))),
       relacionados.length ? el('section', { class: 'relacionados', 'aria-labelledby': 'relacionados-titulo' },
         el('h3', { id: 'relacionados-titulo', class: 'relacionados__titulo', text: 'También te puede gustar' }),
         el('ul', { class: 'relacionados__lista' }, ...relacionados.map((r) => el('li', {},
@@ -382,9 +404,12 @@ window.Brava = window.Brava || {};
 
     pintarVista();
     const dialogo = $('panel-detalle');
-    if (dialogo.open) { dialogo.scrollTop = 0; $('detalle-titulo').focus(); }
-    else B.abrirPanel(dialogo);
     $('detalle-titulo').setAttribute('tabindex', '-1');
+    if (!dialogo.open) B.abrirPanel(dialogo);
+    dialogo.scrollTop = 0;
+    $('detalle-titulo').focus();
+    // Enlace directo al producto: index.html#p/BRV-001 (se puede compartir).
+    history.replaceState(null, '', `#p/${p.id}`);
   };
 
   /* =================== NOSOTROS, NEWSLETTER Y PIE =================== */
@@ -394,7 +419,7 @@ window.Brava = window.Brava || {};
     $('nosotros-parrafos').replaceChildren(...h.parrafos.map((t) => el('p', { text: t })));
     $('nosotros-pilares').replaceChildren(...h.pilares.map((p) => el('li', { class: 'pilar' }, el('strong', { text: p.titulo }), el('span', { text: p.texto }))));
     $('nosotros-cifras').replaceChildren(...h.cifras.map((c) => el('li', { class: 'cifra' }, el('strong', { text: c.valor }), el('span', { text: c.texto }))));
-    $('nosotros-arte').innerHTML = ['BRV-007', 'BRV-013'].map(B.producto).filter(Boolean).map((p, i) => `<span class="nosotros__prenda nosotros__prenda--${i + 1}">${B.ilustracion(p, p.colores[p.colores.length > 1 ? 1 : 0])}</span>`).join('');
+    $('nosotros-arte').innerHTML = (h.productos || []).map(B.producto).filter(Boolean).map((p, i) => `<span class="nosotros__prenda nosotros__prenda--${i + 1}">${B.ilustracion(p, p.colores[p.colores.length > 1 ? 1 : 0])}</span>`).join('');
   }
 
   function prepararNewsletter() {
@@ -442,6 +467,13 @@ window.Brava = window.Brava || {};
     prepararNosotros();
     prepararNewsletter();
     prepararPie();
-    // Los favoritos re-pintan sus botones; el catálogo no necesita redibujarse.
+    prepararMarca();
+    // Enlace directo a un producto (#p/BRV-001).
+    const abrirDesdeEnlace = () => {
+      const m = location.hash.match(/^#p\/([\w-]+)$/);
+      if (m && B.producto(m[1])) B.abrirDetalle(m[1]);
+    };
+    abrirDesdeEnlace();
+    window.addEventListener('hashchange', abrirDesdeEnlace);
   });
 })();

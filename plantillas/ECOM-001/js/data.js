@@ -17,9 +17,10 @@ const TIENDA = {
     claveCarrito: 'brava-carrito',    // nombres en localStorage
     claveFavoritos: 'brava-favoritos',
     cantidadMaxima: 10,               // máximo por línea del carrito
-    envioGratisDesde: 250000,         // umbral demostrativo
+    envioGratisDesde: 250000,         // umbral demostrativo; aplica a los métodos con gratisConUmbral: true
+    diasCambio: 30,                   // días para cambios (se muestra en detalle y condiciones)
     metodosEntrega: [
-      { id: 'estandar', nombre: 'Envío estándar', detalle: '3 a 5 días hábiles (demostrativo)', costo: 12000 },
+      { id: 'estandar', nombre: 'Envío estándar', detalle: '3 a 5 días hábiles (demostrativo)', costo: 12000, gratisConUmbral: true },
       { id: 'express', nombre: 'Envío express', detalle: '1 a 2 días hábiles en ciudades principales (demostrativo)', costo: 22000 },
       { id: 'recoger', nombre: 'Recoger en tienda', detalle: 'Bogotá · Chapinero (dirección ficticia)', costo: 0 }
     ],
@@ -35,18 +36,31 @@ const TIENDA = {
     nombre: 'BRAVA Studio',
     nombreCorto: 'BRAVA',
     eslogan: 'Ropa con carácter para la calle',
+    // Logotipo: texto + sufijo pequeño. Si el cliente tiene logo en archivo, ponga la ruta
+    // en "imagen" (por ejemplo 'assets/logo.svg') y se mostrará en lugar del texto.
+    logo: { texto: 'BRAVA', sufijo: 'studio', imagen: '' },
+    // Datos legales del vendedor (aparecen en condiciones y privacidad). Ficticios.
+    legal: { razonSocial: 'BRAVA Studio S.A.S. (ficticia)', nit: '000.000.000-0 (ficticio)', ciudad: 'Bogotá D.C.' },
+    beneficios: [
+      { icono: 'camion', titulo: 'Envío gratis', texto: 'desde {envioGratis}*' },
+      { icono: 'cambio', titulo: 'Cambios gratis', texto: 'durante {diasCambio} días*' },
+      { icono: 'check', titulo: 'Pago contra entrega', texto: 'en ciudades principales*' }
+    ],
+    cinta: ['Nueva colección Lima Ácida', 'Hecho en Colombia', 'Sin género', 'Edición limitada'],
     franja: [
       'Nueva colección Lima Ácida ya disponible',
-      'Envío gratis desde $250.000 (condición demostrativa)',
-      'Cambios gratis durante 30 días (demostrativo)'
+      'Envío gratis desde {envioGratis} (condición demostrativa)',
+      'Cambios gratis durante {diasCambio} días (demostrativo)'
     ],
     hero: {
       antetitulo: 'Colección otoño urbano · Hecho en Colombia (demo)',
       titulo: ['Viste', 'tu', 'propia', 'ruta'],
       texto: 'Prendas oversize, cortes amplios y colores que no piden permiso. Diseñadas para caminar la ciudad a tu manera.',
-      boton: 'Explorar la colección'
+      boton: 'Explorar la colección',
+      productos: ['BRV-005', 'BRV-001', 'BRV-009']   // prendas de la composición del hero
     },
     historia: {
+      productos: ['BRV-007', 'BRV-013'],              // prendas que ilustran la sección
       titulo: 'Nacimos en la calle, no en una pasarela',
       parrafos: [
         'BRAVA Studio empezó en 2019 en un taller de Chapinero, Bogotá, con tres amigos, una máquina plana y una idea: hacer ropa urbana con identidad propia, sin copiar lo que llega de afuera.',
@@ -112,7 +126,10 @@ const TIENDA = {
     ladrillo: { nombre: 'Ladrillo', hex: '#A2513A' }
   },
 
-  /* Rangos del filtro de precio */
+  /* Orden en que se muestran las tallas en filtros (las que no estén aquí van al final) */
+  ordenTallas: ['XS', 'S', 'M', 'L', 'XL', '28', '30', '32', '34', '35-38', '39-43', 'Única'],
+
+  /* Rangos del filtro de precio (min excluido salvo 0, max incluido) */
   rangosPrecio: [
     { id: 'todos', nombre: 'Todos los precios', min: 0, max: Infinity },
     { id: 'r1', nombre: 'Hasta $100.000', min: 0, max: 100000 },

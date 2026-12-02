@@ -8,9 +8,11 @@ window.Brava = window.Brava || {};
   'use strict';
   const B = window.Brava;
   const C = TIENDA.config;
-  let ids = B.leer(C.claveFavoritos, []).filter((id) => B.producto(id));
+  const cargar = () => [...new Set(B.leerLista(C.claveFavoritos))].filter((id) => B.producto(id));
+  let ids = cargar();
 
   const persistir = () => { B.guardar(C.claveFavoritos, ids); B.emitir('favoritos', ids); };
+  window.addEventListener('storage', (e) => { if (e.key === C.claveFavoritos) { ids = cargar(); B.emitir('favoritos', ids); } });
 
   B.favoritos = {
     ids: () => ids.slice(),
@@ -37,6 +39,7 @@ window.Brava = window.Brava || {};
   }
 
   function render() {
+    const conFoco = document.activeElement && document.activeElement.closest && document.activeElement.closest('#favoritos-lista');
     document.querySelectorAll('[data-fav]').forEach(actualizarBoton);
     document.querySelectorAll('[data-contador-fav]').forEach((c) => { c.textContent = ids.length; c.hidden = ids.length === 0; });
     const lista = document.getElementById('favoritos-lista');
@@ -53,6 +56,8 @@ window.Brava = window.Brava || {};
             B.el('button', { type: 'button', class: 'boton boton--pequeno', onclick: () => { document.getElementById('panel-favoritos').close(); B.abrirDetalle(id); } }, 'Ver y comprar'),
             B.el('button', { type: 'button', class: 'enlace-accion', 'aria-label': `Quitar ${p.nombre} de favoritos`, onclick: () => B.favoritos.alternar(id) }, 'Quitar'))));
     }));
+    // Si se quitó un favorito con el teclado, el foco pasa al siguiente o al título.
+    if (conFoco) (lista.querySelector('.enlace-accion') || document.getElementById('favoritos-titulo')).focus();
   }
 
   document.addEventListener('DOMContentLoaded', () => {

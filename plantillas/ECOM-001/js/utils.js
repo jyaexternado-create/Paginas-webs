@@ -41,6 +41,14 @@ window.Brava = window.Brava || {};
     return el;
   };
 
+  /** Reemplaza {envioGratis} y {diasCambio} en los textos de data.js. */
+  B.plantilla = (texto) => String(texto)
+    .replace(/\{envioGratis\}/g, B.cop(C.envioGratisDesde))
+    .replace(/\{diasCambio\}/g, C.diasCambio);
+
+  /** Lee una lista guardada; si está dañada o no es lista, devuelve []. */
+  B.leerLista = (clave) => { const v = B.leer(clave, []); return Array.isArray(v) ? v : []; };
+
   B.producto = (id) => TIENDA.productos.find((p) => p.id === id);
   B.color = (clave) => TIENDA.colores[clave] || { nombre: clave, hex: '#999999' };
   B.coleccion = (id) => TIENDA.colecciones.find((c) => c.id === id);

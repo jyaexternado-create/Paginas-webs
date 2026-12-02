@@ -4,7 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Condiciones de compra · BRAVA Studio (demostración)</title>
+  <meta name="description" content="Modelo de condiciones de compra de la tienda demostrativa BRAVA Studio.">
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#211C25">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,23 +14,28 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <main class="legal">
+  <main class="legal" id="principal">
     <a class="legal__volver" href="index.html">← Volver a la tienda</a>
     <h1>Condiciones de compra</h1>
-    <p class="legal__aviso"><strong>Texto de ejemplo.</strong> BRAVA Studio es una marca ficticia. Este documento es una plantilla que cada tienda real debe adaptar con asesoría jurídica antes de publicarla.</p>
+    <p class="legal__aviso"><strong>Texto de ejemplo.</strong> <span data-dato="marca">BRAVA Studio</span> es una marca ficticia. Este documento es una plantilla que cada tienda real debe adaptar con asesoría jurídica antes de publicarla.</p>
     <h2>1. Naturaleza de este sitio</h2>
     <p>Este sitio es una demostración. No vende productos, no cobra dinero y no crea pedidos. Los precios, plazos de envío, descuentos y existencias que aparecen son ficticios.</p>
-    <h2>2. Precios y envíos (ejemplo)</h2>
+    <h2>2. Vendedor</h2>
+    <p><span data-dato="razonSocial"></span>, NIT <span data-dato="nit"></span>. Atención: <a data-dato="correo" href="#"></a> · <span data-dato="whatsapp"></span>.</p>
+    <h2>3. Precios y envíos (ejemplo)</h2>
     <ul>
       <li>Precios en pesos colombianos (COP) con IVA incluido.</li>
-      <li>Envío estándar de 3 a 5 días hábiles; gratis desde $250.000.</li>
+      <li>Envío estándar de 3 a 5 días hábiles: <span data-dato="envioEstandar"></span>, gratis desde <span data-dato="envioGratis"></span>.</li>
+      <li>Envío express de 1 a 2 días hábiles en ciudades principales: <span data-dato="envioExpress"></span>.</li>
       <li>Recoger en tienda sin costo.</li>
     </ul>
-    <h2>3. Cambios, retracto y garantía (ejemplo)</h2>
-    <p>En una tienda real deben indicarse, conforme al Estatuto del Consumidor (Ley 1480 de 2011): el derecho de retracto de cinco (5) días hábiles en ventas a distancia, la reversión del pago cuando aplique, la garantía legal de calidad e idoneidad y la política de cambios propia de la marca.</p>
-    <h2>4. Medios de pago</h2>
-    <p>Una tienda real procesa los pagos mediante una pasarela autorizada (por ejemplo Wompi, ePayco o Mercado Pago) o contra entrega. Esta demostración no está conectada a ninguna.</p>
+    <h2>4. Cambios, retracto y garantía (ejemplo)</h2>
+    <p>Cambios gratis durante <span data-dato="diasCambio"></span> días si la prenda no se ha usado y conserva sus etiquetas. En una tienda real deben indicarse además, conforme al Estatuto del Consumidor (Ley 1480 de 2011): el derecho de retracto de cinco (5) días hábiles en ventas a distancia, la reversión del pago cuando aplique y la garantía legal de calidad e idoneidad.</p>
+    <h2>5. Medios de pago</h2>
+    <p>Una tienda real procesa los pagos mediante una pasarela autorizada (por ejemplo Wompi, ePayco o Mercado Pago) o contra entrega. Esta demostración no está conectada a ninguna y nunca pide datos de tarjeta.</p>
     <p><a href="index.html">Volver a la tienda</a></p>
   </main>
+  <script src="js/data.js"></script>
+  <script src="js/legal.js"></script>
 </body>
 </html>

@@ -506,3 +506,21 @@ dialog::backdrop { background: rgba(33, 28, 37, .6); }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .cinta__pista { animation: none; }
 }
+
+/* ---------- Mejoras de la auditoría final ---------- */
+.logo__img { height: 34px; width: auto; }
+.icono-caja { display: inline-grid; }
+.como-comprar { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 16px; font-size: .88rem; color: var(--texto-suave); }
+.como-comprar li { display: flex; align-items: center; gap: 8px; }
+.como-comprar span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ciruela); color: var(--lima); font-weight: 700; font-size: .75rem; flex: none; }
+.punto--linea { display: inline-block; width: 11px; height: 11px; margin-right: 6px; vertical-align: -1px; }
+.linea__anterior { margin-left: 6px; }
+.revision { display: grid; gap: 10px; margin-bottom: 18px; }
+.revision__bloque { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--blanco); border: 1.5px solid var(--borde); font-size: .88rem; }
+.revision__bloque > div { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.revision__bloque strong { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 2px; }
+.revision__bloque .enlace-accion { min-height: 32px; padding: 4px 2px; flex: none; }
+/* En móvil el botón de compra del detalle queda siempre a la vista. */
+@media (max-width: 819px) {
+  .detalle__compra { position: sticky; bottom: 0; z-index: 2; background: var(--marfil); margin: 22px -20px 0; padding: 12px 20px; box-shadow: 0 -10px 20px -14px rgba(33, 28, 37, .45); }
+}

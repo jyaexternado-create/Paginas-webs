@@ -4,7 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Política de privacidad · BRAVA Studio (demostración)</title>
+  <meta name="description" content="Modelo de política de privacidad de la tienda demostrativa BRAVA Studio.">
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#211C25">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,22 +14,24 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <main class="legal">
+  <main class="legal" id="principal">
     <a class="legal__volver" href="index.html">← Volver a la tienda</a>
     <h1>Política de privacidad</h1>
-    <p class="legal__aviso"><strong>Texto de ejemplo.</strong> BRAVA Studio es una marca ficticia. Este documento es una plantilla que cada tienda real debe adaptar con asesoría jurídica antes de publicarla.</p>
-    <h2>1. Qué datos trata esta demostración</h2>
-    <p>Ninguno en un servidor. El carrito y los favoritos se guardan solo en el almacenamiento local de tu navegador (localStorage) y puedes borrarlos vaciando el carrito o los datos del sitio. Los datos que escribes en la compra de demostración no se envían ni se guardan: se borran al confirmar.</p>
-    <h2>2. En una tienda real</h2>
-    <p>La tienda deberá informar quién es el responsable del tratamiento, la finalidad (gestionar pedidos, envíos, facturación y atención), los derechos del titular (conocer, actualizar, rectificar y suprimir sus datos, y revocar la autorización) y el canal para ejercerlos, conforme a la Ley 1581 de 2012 y el Decreto 1377 de 2013 (compilado en el Decreto 1074 de 2015).</p>
+    <p class="legal__aviso"><strong>Texto de ejemplo.</strong> <span data-dato="marca">BRAVA Studio</span> es una marca ficticia. Este documento es una plantilla que cada tienda real debe adaptar con asesoría jurídica antes de publicarla.</p>
+    <h2>1. Responsable</h2>
+    <p><span data-dato="razonSocial"></span>, NIT <span data-dato="nit"></span>, con domicilio en <span data-dato="ciudad"></span>. Correo: <a data-dato="correo" href="#"></a>.</p>
+    <h2>2. Qué datos trata esta demostración</h2>
+    <p>Ninguno en un servidor. El carrito y los favoritos se guardan solo en el almacenamiento local de tu navegador (localStorage) y puedes borrarlos vaciando el carrito o los datos del sitio. Los datos que escribes en la compra de demostración no se envían ni se guardan: se borran al confirmar. El formulario de novedades tampoco registra el correo.</p>
+    <h2>3. En una tienda real</h2>
+    <p>La tienda deberá informar la finalidad del tratamiento (gestionar pedidos, envíos, facturación y atención), los derechos del titular (conocer, actualizar, rectificar y suprimir sus datos, y revocar la autorización) y el canal para ejercerlos, conforme a la Ley 1581 de 2012 y el Decreto 1377 de 2013 (compilado en el Decreto 1074 de 2015).</p>
     <ul>
       <li>Pedir autorización previa, expresa e informada antes de tratar datos personales.</li>
       <li>No pedir datos de tarjeta en la propia página: el pago se hace en la pasarela certificada.</li>
       <li>Registrar las bases de datos ante la SIC cuando la ley lo exija.</li>
     </ul>
-    <h2>3. Contacto</h2>
-    <p>Correo ficticio: hola@brava.example</p>
     <p><a href="index.html">Volver a la tienda</a></p>
   </main>
+  <script src="js/data.js"></script>
+  <script src="js/legal.js"></script>
 </body>
 </html>

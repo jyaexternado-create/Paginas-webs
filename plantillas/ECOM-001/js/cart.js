@@ -14,12 +14,28 @@ window.Brava = window.Brava || {};
   const MAX = C.cantidadMaxima;
 
   /* ---------- Estado ---------- */
-  let lineas = B.leer(C.claveCarrito, [])
-    .filter((l) => B.producto(l.id) && B.producto(l.id).disponibilidad !== 'agotado')   // limpia productos que ya no existen
-    .map((l) => ({ ...l, cantidad: Math.min(Math.max(1, Number(l.cantidad) || 1), MAX) }));
+  /* Limpia lo guardado: productos que ya no existen o se agotaron, colores o tallas
+     que se quitaron de data.js, cantidades inválidas y líneas repetidas. */
+  const cargar = () => {
+    const vistas = new Set();
+    return B.leerLista(C.claveCarrito)
+      .filter((l) => {
+        const p = l && B.producto(l.id);
+        if (!p || p.disponibilidad === 'agotado' || !p.colores.includes(l.color) || !p.tallas.includes(l.talla)) return false;
+        const clave = claveDe(l.id, l.color, l.talla);
+        if (vistas.has(clave)) return false;
+        vistas.add(clave);
+        return true;
+      })
+      .map((l) => ({ clave: claveDe(l.id, l.color, l.talla), id: l.id, color: l.color, talla: l.talla,
+        cantidad: Math.min(Math.max(1, Math.floor(Number(l.cantidad)) || 1), MAX) }));
+  };
+  const claveDe = (id, color, talla) => `${id}|${color}|${talla}`;
+  let lineas = cargar();
 
   const persistir = () => { B.guardar(C.claveCarrito, lineas); B.emitir('carrito', lineas); };
-  const claveDe = (id, color, talla) => `${id}|${color}|${talla}`;
+  // Si el carrito cambia en otra pestaña, esta se actualiza.
+  window.addEventListener('storage', (e) => { if (e.key === C.claveCarrito) { lineas = cargar(); B.emitir('carrito', lineas); } });
 
   /* ---------- API pública ---------- */
   B.carrito = {
@@ -31,11 +47,12 @@ window.Brava = window.Brava || {};
       const p = B.producto(l.id);
       return s + (p.precioAnterior ? (p.precioAnterior - p.precio) * l.cantidad : 0);
     }, 0),
-    /** Costo de envío según método; gratis si supera el umbral (excepto 0). */
-    envio: (idMetodo = 'estandar') => {
+    /** Costo de envío según método. Es gratis si el método lo permite (gratisConUmbral)
+        y el subtotal llega al umbral de envioGratisDesde. */
+    envio: (idMetodo = C.metodosEntrega[0].id) => {
       const m = C.metodosEntrega.find((x) => x.id === idMetodo) || C.metodosEntrega[0];
       if (!lineas.length) return 0;
-      return B.carrito.subtotal() >= C.envioGratisDesde ? 0 : m.costo;
+      return m.gratisConUmbral && B.carrito.subtotal() >= C.envioGratisDesde ? 0 : m.costo;
     },
     total: (idMetodo) => B.carrito.subtotal() + B.carrito.envio(idMetodo),
 
@@ -57,7 +74,7 @@ window.Brava = window.Brava || {};
       }
       lineas.push({ clave, id, color, talla, cantidad: Math.min(cantidad, MAX) });
       persistir();
-      return { ok: true, mensaje: `${p.nombre} se añadió al carrito.` };
+      return { ok: true, mensaje: cantidad > MAX ? `Se añadieron ${MAX} unidades, el máximo por producto.` : `${p.nombre} se añadió al carrito.` };
     },
     cambiarCantidad(clave, cantidad) {
       const l = lineas.find((x) => x.clave === clave);
@@ -81,18 +98,23 @@ window.Brava = window.Brava || {};
       el('div', { class: 'linea__img', html: B.ilustracion(p, l.color) }),
       el('div', { class: 'linea__info' },
         el('p', { class: 'linea__nombre', text: p.nombre }),
-        el('p', { class: 'linea__variante', text: `Color: ${color.nombre} · Talla: ${l.talla}` }),
-        el('p', { class: 'linea__precio', text: `${B.cop(p.precio)} c/u` }),
+        el('p', { class: 'linea__variante' },
+          el('span', { class: 'punto punto--linea', style: `--c:${color.hex}`, 'aria-hidden': 'true' }),
+          `Color: ${color.nombre} · Talla: ${l.talla}`),
+        el('p', { class: 'linea__precio' }, `${B.cop(p.precio)} c/u`,
+          p.precioAnterior ? el('s', { class: 'linea__anterior', 'aria-label': `antes ${B.cop(p.precioAnterior)}` }, B.cop(p.precioAnterior)) : null),
         el('div', { class: 'linea__acciones' },
           el('div', { class: 'cantidad', role: 'group', 'aria-label': `Cantidad de ${p.nombre}` },
-            el('button', { type: 'button', class: 'cantidad__btn', 'aria-label': 'Restar una unidad', html: B.icono('menos'), onclick: () => B.carrito.cambiarCantidad(l.clave, l.cantidad - 1) }),
+            el('button', { type: 'button', class: 'cantidad__btn', 'data-foco': `${l.clave}|menos`, 'aria-label': l.cantidad === 1 ? `Quitar ${p.nombre} del carrito` : 'Restar una unidad', html: B.icono(l.cantidad === 1 ? 'basura' : 'menos'), onclick: () => B.carrito.cambiarCantidad(l.clave, l.cantidad - 1) }),
             el('span', { class: 'cantidad__valor', 'aria-live': 'polite', text: l.cantidad }),
-            el('button', { type: 'button', class: 'cantidad__btn', 'aria-label': 'Sumar una unidad', disabled: l.cantidad >= MAX, html: B.icono('mas'), onclick: () => B.carrito.cambiarCantidad(l.clave, l.cantidad + 1) })),
-          el('button', { type: 'button', class: 'enlace-accion', 'aria-label': `Eliminar ${p.nombre} del carrito`, onclick: () => { B.carrito.quitar(l.clave); B.aviso(`${p.nombre} se eliminó del carrito.`, 'info'); } }, 'Eliminar'))),
+            el('button', { type: 'button', class: 'cantidad__btn', 'data-foco': `${l.clave}|mas`, 'aria-label': 'Sumar una unidad', disabled: l.cantidad >= MAX, html: B.icono('mas'), onclick: () => B.carrito.cambiarCantidad(l.clave, l.cantidad + 1) })),
+          el('button', { type: 'button', class: 'enlace-accion', 'data-foco': `${l.clave}|eliminar`, 'aria-label': `Eliminar ${p.nombre} del carrito`, onclick: () => { B.carrito.quitar(l.clave); B.aviso(`${p.nombre} se eliminó del carrito.`, 'info'); } }, 'Eliminar'))),
       el('p', { class: 'linea__subtotal', text: B.cop(B.carrito.subtotalLinea(l)) }));
   }
 
   function render() {
+    // Conserva el foco del teclado aunque la lista se vuelva a dibujar.
+    const foco = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.foco : null;
     const n = B.carrito.cantidadTotal();
     document.querySelectorAll('[data-contador-carrito]').forEach((c) => { c.textContent = n; c.hidden = n === 0; });
     const btn = document.getElementById('btn-carrito');
@@ -112,16 +134,21 @@ window.Brava = window.Brava || {};
     document.getElementById('carrito-subtotal').textContent = B.cop(sub);
     const ahorro = B.carrito.ahorro();
     document.getElementById('carrito-ahorro-fila').hidden = ahorro === 0;
-    document.getElementById('carrito-ahorro').textContent = `−${B.cop(ahorro)}`;
-    document.getElementById('carrito-envio').textContent = falta === 0 ? 'Gratis' : `Desde ${B.cop(C.metodosEntrega[0].costo)}`;
+    document.getElementById('carrito-ahorro').textContent = B.cop(ahorro);
+    document.getElementById('carrito-envio').textContent = B.carrito.envio() === 0 ? 'Gratis' : B.cop(B.carrito.envio());
     document.getElementById('carrito-total').textContent = B.cop(sub + B.carrito.envio('estandar'));
     document.getElementById('envio-progreso-texto').textContent = falta === 0
-      ? '¡Tu envío es gratis! (condición demostrativa)'
-      : `Te faltan ${B.cop(falta)} para el envío gratis (demostrativo).`;
+      ? '¡Tu envío estándar es gratis! (condición demostrativa)'
+      : `Te faltan ${B.cop(falta)} para el envío estándar gratis (demostrativo).`;
     document.getElementById('envio-progreso-barra').style.width = `${Math.min(sub / C.envioGratisDesde, 1) * 100}%`;
 
     confirmandoVaciar = false;
     document.getElementById('carrito-vaciar').textContent = 'Vaciar carrito';
+    if (foco) {
+      const destino = document.querySelector(`[data-foco="${CSS.escape(foco)}"]`)
+        || document.querySelector('#carrito-lista .cantidad__btn') || document.getElementById('carrito-titulo');
+      if (destino && document.getElementById('panel-carrito').open) destino.focus();
+    }
   }
 
   function iniciar() {

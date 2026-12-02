@@ -23,7 +23,7 @@ window.Brava = window.Brava || {};
   const REGLAS = {
     'co-nombre': (v) => v.length >= 3 && /\s/.test(v) ? '' : 'Escribe tu nombre y apellido.',
     'co-correo': (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Escribe un correo válido, por ejemplo nombre@correo.com.',
-    'co-telefono': (v) => /^3\d{9}$/.test(v.replace(/[\s-]/g, '')) ? '' : 'Escribe un celular colombiano de 10 dígitos que empiece por 3.',
+    'co-telefono': (v) => /^3\d{9}$/.test(v.replace(/[\s().-]/g, '').replace(/^(\+?57)(?=3\d{9}$)/, '')) ? '' : 'Escribe un celular colombiano de 10 dígitos que empiece por 3 (puedes anteponer +57).',
     'co-direccion': (v) => v.length >= 6 ? '' : 'Escribe la dirección completa.',
     'co-ciudad': (v) => v.length >= 3 ? '' : 'Escribe la ciudad o municipio.',
     'co-departamento': (v) => v ? '' : 'Elige un departamento.'
@@ -68,9 +68,25 @@ window.Brava = window.Brava || {};
       li.classList.toggle('hecho', i < n);
       if (i === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
     });
+    if (n === 3) revision();
     const titulo = document.querySelector(`#checkout-form [data-paso="${n}"] h3`);
     if (titulo) titulo.focus();
+    $('panel-checkout').scrollTop = 0;
     resumen();
+  }
+
+  /* Paso 3: muestra lo escrito en los pasos anteriores con botones para corregirlo. */
+  function revision() {
+    const entrega = C.metodosEntrega.find((m) => m.id === radio('entrega'));
+    const destino = entrega.id === 'recoger'
+      ? entrega.detalle
+      : `${valor('co-direccion')}, ${valor('co-ciudad')}, ${valor('co-departamento')}`;
+    const bloque = (titulo, lineas, pasoDestino) => B.el('div', { class: 'revision__bloque' },
+      B.el('div', {}, B.el('strong', { text: titulo }), ...lineas.map((t) => B.el('span', { text: t }))),
+      B.el('button', { type: 'button', class: 'enlace-accion', 'aria-label': `Editar ${titulo.toLowerCase()}`, onclick: () => irA(pasoDestino) }, 'Editar'));
+    $('co-revision').replaceChildren(
+      bloque('Tus datos', [valor('co-nombre'), valor('co-correo'), valor('co-telefono')], 1),
+      bloque('Entrega', [entrega.nombre, destino], 2));
   }
 
   function alternarDireccion() {
@@ -92,6 +108,14 @@ window.Brava = window.Brava || {};
         B.el('span', { class: 'resumen__precio', text: B.cop(B.carrito.subtotalLinea(l)) }));
     }));
     const envio = B.carrito.envio(entrega);
+    // El precio de cada método se recalcula (el estándar puede quedar gratis).
+    document.querySelectorAll('#co-entregas .opcion').forEach((o) => {
+      const costo = B.carrito.envio(o.querySelector('input').value);
+      o.querySelector('.opcion__precio').textContent = costo === 0 ? 'Gratis' : B.cop(costo);
+    });
+    const ahorro = B.carrito.ahorro();
+    $('co-ahorro-fila').hidden = ahorro === 0;
+    $('co-ahorro').textContent = B.cop(ahorro);
     $('co-subtotal').textContent = B.cop(B.carrito.subtotal());
     $('co-envio').textContent = envio === 0 ? 'Gratis' : B.cop(envio);
     $('co-total').textContent = B.cop(B.carrito.total(entrega));
@@ -114,6 +138,8 @@ window.Brava = window.Brava || {};
   function confirmar(e) {
     e.preventDefault();
     if (enviando) return;                   // evita doble envío
+    // Enter dentro de un campo de los pasos 1 o 2 avanza de paso, no confirma.
+    if (paso < 3) { if (validarPaso(paso)) irA(paso + 1); return; }
     if (!validarPaso(3)) return;
     enviando = true;
     const boton = $('co-confirmar');
@@ -161,7 +187,11 @@ window.Brava = window.Brava || {};
     $('co-entregas').append(...C.metodosEntrega.map((m, i) => crearOpcion('entrega', m, i, m.costo ? B.cop(m.costo) : 'Gratis')));
     $('co-pagos').append(...C.metodosPago.map((m, i) => crearOpcion('pago', m, i)));
 
-    $('checkout-form').addEventListener('change', (e) => { if (e.target.name === 'entrega') alternarDireccion(); });
+    $('checkout-form').addEventListener('change', (e) => {
+      if (e.target.name === 'entrega') alternarDireccion();
+      if (e.target.id === 'co-acepto' && e.target.checked) { $('co-acepto-error').textContent = ''; e.target.setAttribute('aria-invalid', 'false'); }
+      if (e.target.id === 'co-departamento' && e.target.value) marcar('co-departamento', '');
+    });
     $('checkout-form').addEventListener('submit', confirmar);
     // Validación al salir de cada campo (solo si ya se escribió algo).
     Object.keys(REGLAS).forEach((id) => $(id).addEventListener('blur', () => { if (valor(id)) marcar(id, REGLAS[id](valor(id))); }));
