@@ -458,7 +458,8 @@ window.Brava = window.Brava || {};
   }
 
   /* =================== INICIO =================== */
-  document.addEventListener('DOMContentLoaded', () => {
+  document.addEventListener('DOMContentLoaded', () => B.fuente.listo.then(() => {
+    if (B.fuente.error) B.aviso(`No se pudo cargar el catálogo en línea; se muestra el catálogo base. (${B.fuente.error})`, 'error');
     prepararDialogos();
     prepararCabecera();
     prepararHero();
@@ -475,5 +476,5 @@ window.Brava = window.Brava || {};
     };
     abrirDesdeEnlace();
     window.addEventListener('hashchange', abrirDesdeEnlace);
-  });
+  }));
 })();

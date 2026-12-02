@@ -113,7 +113,7 @@
             <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
             Filtros<span id="filtros-contador"></span>
           </button>
-          <p class="tienda__cantidad" id="resultado-cantidad" tabindex="-1" aria-live="polite"></p>
+          <p class="tienda__cantidad" id="resultado-cantidad" tabindex="-1" aria-live="polite">Cargando catálogo…</p>
           <label class="ordenar">
             <span>Ordenar por</span>
             <select id="orden">
@@ -232,7 +232,7 @@
     </div>
     <div class="contenedor pie__legal">
       <p>© <span id="pie-anio"></span> BRAVA Studio (marca ficticia) · Plantilla ECOM-001 de JSA Ztudio.</p>
-      <p class="pie__demo"><strong>Aviso:</strong> este sitio es una demostración. No vende productos, no cobra dinero, no crea pedidos y no guarda datos personales en ningún servidor.</p>
+      <p class="pie__demo"><strong>Aviso:</strong> este sitio es una demostración. No vende productos ni cobra dinero. Los pedidos de prueba se guardan solo en tu navegador y no se envían a nadie. <a href="admin.html">Ver el panel del vendedor (demo)</a>.</p>
     </div>
   </footer>
 
@@ -304,12 +304,13 @@
   <!-- Checkout demostrativo -->
   <dialog class="modal modal--checkout" id="panel-checkout" aria-labelledby="checkout-titulo">
     <div class="panel__cabeza">
-      <h2 id="checkout-titulo">Finalizar compra <span class="sello-demo">Demostración</span></h2>
+      <h2 id="checkout-titulo">Finalizar compra <span class="sello-demo" data-solo="demo">Demostración</span></h2>
       <button type="button" class="btn-icono" data-cerrar aria-label="Cerrar compra">
         <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
-    <p class="checkout__aviso">Esto es una simulación: no se cobra dinero, no se crea un pedido real y no se envían ni guardan tus datos. No se piden datos de tarjeta.</p>
+    <p class="checkout__aviso" data-solo="demo">Esto es una demostración: no se cobra dinero y no se piden datos de tarjeta. El pedido de prueba se guarda solo en este navegador (para verlo en el panel del vendedor) y no se envía a nadie.</p>
+    <p class="checkout__aviso" data-solo="real" hidden>Aquí no se cobra dinero ni se piden datos de tarjeta. Registramos tu pedido y te contactamos para coordinar el pago y el envío.</p>
     <ol class="pasos" id="checkout-pasos" aria-label="Pasos de la compra">
       <li data-indicador="1"><span>1</span> Datos</li>
       <li data-indicador="2"><span>2</span> Entrega</li>
@@ -366,17 +367,18 @@
         </section>
 
         <section data-paso="3" hidden>
-          <h3 tabindex="-1">Revisa y paga (ilustrativo)</h3>
+          <h3 tabindex="-1">Revisa y confirma</h3>
           <div class="revision" id="co-revision"></div>
           <fieldset class="opciones" id="co-pagos"><legend>Método de pago</legend></fieldset>
           <p class="checkout__nota">En una tienda real, el pago se hace en la página segura de una pasarela (por ejemplo Wompi, ePayco o Mercado Pago). Esta demostración no se conecta a ninguna.</p>
           <div class="campo campo--check">
-            <label><input type="checkbox" id="co-acepto" aria-describedby="co-acepto-error"> <span>Entiendo que esta compra es una demostración y que no se cobrará ni se enviará nada. Leí las <a href="condiciones-compra.html" target="_blank" rel="noopener">condiciones de compra</a>.</span></label>
+            <label><input type="checkbox" id="co-acepto" aria-describedby="co-acepto-error"> <span data-solo="demo">Entiendo que esta compra es una demostración y que no se cobrará ni se enviará nada. Leí las <a href="condiciones-compra.html" target="_blank" rel="noopener">condiciones de compra</a>.</span><span data-solo="real" hidden>Acepto las <a href="condiciones-compra.html" target="_blank" rel="noopener">condiciones de compra</a> y autorizo el tratamiento de mis datos para gestionar el pedido según la <a href="politica-privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
             <p class="campo__error" id="co-acepto-error"></p>
           </div>
+          <p class="campo__error" id="co-error" role="alert" tabindex="-1"></p>
           <div class="checkout__botones">
             <button type="button" class="enlace-accion" data-anterior>Volver</button>
-            <button type="submit" class="boton boton--lima" id="co-confirmar">Confirmar pedido de demostración</button>
+            <button type="submit" class="boton boton--lima" id="co-confirmar"><span data-solo="demo">Confirmar pedido de demostración</span><span data-solo="real" hidden>Confirmar pedido</span></button>
           </div>
         </section>
       </form>
@@ -394,10 +396,11 @@
 
       <div class="confirmacion" id="checkout-confirmacion" tabindex="-1" hidden>
         <span class="confirmacion__icono"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-        <h3>¡Listo, <span id="cf-nombre"></span>! Terminaste la compra de demostración</h3>
-        <p class="confirmacion__ref">Referencia de demostración: <strong id="cf-referencia"></strong></p>
+        <h3>¡Listo, <span id="cf-nombre"></span>! <span data-solo="demo">Terminaste la compra de demostración</span><span data-solo="real" hidden>Recibimos tu pedido</span></h3>
+        <p class="confirmacion__ref">Pedido <strong id="cf-referencia"></strong></p>
         <p id="cf-detalle"></p>
-        <p class="confirmacion__aviso"><strong>No se realizó ningún pago ni se creó un pedido real.</strong> Tus datos no se enviaron ni se guardaron. Así se vería la confirmación en una tienda conectada a una pasarela de pagos.</p>
+        <p class="confirmacion__aviso" data-solo="demo"><strong>No se realizó ningún pago ni se envió un pedido real.</strong> Este pedido de prueba se guardó solo en este navegador para que veas cómo le llega al vendedor en el <a href="admin.html">panel del vendedor</a>. No salió a ningún servidor.</p>
+        <p class="confirmacion__aviso" data-solo="real" hidden><strong>No se ha cobrado nada.</strong> Te contactaremos por WhatsApp o correo para coordinar el pago y el envío.</p>
         <button type="button" class="boton boton--oscuro" id="cf-volver">Volver a la tienda</button>
       </div>
     </div>
@@ -406,6 +409,7 @@
   <div class="avisos" id="avisos" aria-live="polite"></div>
 
   <script src="js/data.js"></script>
+  <script src="js/fuente.js"></script>
   <script src="js/utils.js"></script>
   <script src="js/illustrations.js"></script>
   <script src="js/cart.js"></script>

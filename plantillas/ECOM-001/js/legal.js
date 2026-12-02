@@ -5,6 +5,10 @@
    ===================================================================== */
 (() => {
   'use strict';
+  // Espera los datos editados en el panel (este navegador o Supabase).
+  const listo = window.Brava && window.Brava.fuente ? window.Brava.fuente.listo : Promise.resolve();
+  listo.then(rellenar);
+  function rellenar() {
   const C = TIENDA.config;
   const M = TIENDA.marca;
   const cop = (v) => new Intl.NumberFormat(C.locale, { style: 'currency', currency: C.moneda, maximumFractionDigits: 0 }).format(v).replace(/\s/g, '');
@@ -26,4 +30,5 @@
     if (datos[n.dataset.dato] != null) n.textContent = datos[n.dataset.dato];
   });
   document.querySelectorAll('a[data-dato="correo"]').forEach((a) => { a.href = `mailto:${datos.correo}`; });
+  }
 })();

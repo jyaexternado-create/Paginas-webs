@@ -9,7 +9,7 @@ window.Brava = window.Brava || {};
   const B = window.Brava;
   const C = TIENDA.config;
   const cargar = () => [...new Set(B.leerLista(C.claveFavoritos))].filter((id) => B.producto(id));
-  let ids = cargar();
+  let ids = [];
 
   const persistir = () => { B.guardar(C.claveFavoritos, ids); B.emitir('favoritos', ids); };
   window.addEventListener('storage', (e) => { if (e.key === C.claveFavoritos) { ids = cargar(); B.emitir('favoritos', ids); } });
@@ -60,11 +60,12 @@ window.Brava = window.Brava || {};
     if (conFoco) (lista.querySelector('.enlace-accion') || document.getElementById('favoritos-titulo')).focus();
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
+  document.addEventListener('DOMContentLoaded', () => B.fuente.listo.then(() => {
+    ids = cargar();
     const panel = document.getElementById('panel-favoritos');
     document.getElementById('btn-favoritos').addEventListener('click', () => B.abrirPanel(panel));
     document.getElementById('favoritos-vacio-ir').addEventListener('click', () => panel.close());
     B.escuchar('favoritos', render);
     render();
-  });
+  }));
 })();

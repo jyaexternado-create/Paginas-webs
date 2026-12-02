@@ -85,3 +85,7 @@ Siguen intactos todos los avisos:
 - Aviso en el pie.
 
 Lo que necesita servicios externos está en `LIMITACIONES.md`.
+
+## Adición posterior: panel del vendedor (2 de diciembre de 2026)
+
+Después de la auditoría se agregó el panel del vendedor (`admin.html`), la capa de datos `js/fuente.js` (demostración o Supabase) y `supabase.sql`. La identidad visual no cambió. Detalle en `README.md`, `GUIA-SUPABASE.md` e `INFORME-QA.md`.

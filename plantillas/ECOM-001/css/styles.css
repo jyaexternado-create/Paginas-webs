@@ -431,6 +431,7 @@ dialog::backdrop { background: rgba(33, 28, 37, .6); }
 
 /* ---------- Checkout ---------- */
 .modal--checkout { width: min(960px, calc(100% - 24px)); }
+[data-solo][hidden] { display: none !important; }
 .sello-demo { display: inline-block; vertical-align: middle; font-family: var(--f-texto); font-size: .68rem; letter-spacing: .1em; padding: 4px 10px; border-radius: 999px; background: var(--lima); color: var(--ciruela); margin-left: 6px; }
 .checkout__aviso { margin: 0; padding: 12px 20px; background: #FFF6D6; color: #4D3A00; font-size: .85rem; border-bottom: 1px solid #EFD98A; }
 .pasos { display: flex; gap: 8px; padding: 16px 20px 0; counter-reset: paso; }
@@ -452,8 +453,9 @@ dialog::backdrop { background: rgba(33, 28, 37, .6); }
 .campo [aria-invalid="true"] { border-color: var(--error); }
 .campo__error { margin: 0; font-size: .82rem; color: var(--error); font-weight: 600; min-height: 0; }
 .campo__error:empty { display: none; }
-.campo-doble { display: grid; gap: 0 14px; }
-@media (min-width: 560px) { .campo-doble { grid-template-columns: 1fr 1fr; } }
+.campo-doble { display: grid; gap: 0 14px; grid-template-columns: minmax(0, 1fr); }
+.campo { min-width: 0; }
+@media (min-width: 560px) { .campo-doble { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .campo--check label { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; }
 .campo--check input { width: 22px; height: 22px; flex: none; margin-top: 2px; accent-color: var(--ciruela); }
 .opciones { display: grid; gap: 10px; margin-bottom: 18px; }
@@ -524,3 +526,7 @@ dialog::backdrop { background: rgba(33, 28, 37, .6); }
 @media (max-width: 819px) {
   .detalle__compra { position: sticky; bottom: 0; z-index: 2; background: var(--marfil); margin: 22px -20px 0; padding: 12px 20px; box-shadow: 0 -10px 20px -14px rgba(33, 28, 37, .45); }
 }
+.boton[aria-busy="true"] { cursor: progress; opacity: .7; }
+.foto-producto { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
+.foto-producto--detalle { object-position: center 35%; transform: scale(1.6); transform-origin: center 40%; }
+.foto-caja { width: 100%; height: 100%; overflow: hidden; border-radius: 10px; }

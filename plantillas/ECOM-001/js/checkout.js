@@ -1,10 +1,11 @@
 /* =====================================================================
-   ECOM-001 · CHECKOUT DEMOSTRATIVO
-   Tres pasos (datos, entrega, pago) y una confirmación.
-   IMPORTANTE: no cobra, no crea pedidos, no envía datos a ningún
-   servidor y no guarda los datos personales. No pide datos de tarjeta.
-   Para una tienda real se conecta una pasarela (Wompi, ePayco,
-   Mercado Pago) o una plataforma (Shopify, WooCommerce, Tiendanube).
+   ECOM-001 · CHECKOUT (3 pasos + confirmación)
+   NUNCA cobra dinero ni pide datos de tarjeta.
+   · Modo demostración: el pedido se guarda solo en este navegador para
+     verlo en el panel del vendedor (admin.html). No sale a ningún lugar.
+   · Modo conectado (Supabase): el pedido se registra en la base de datos
+     del vendedor, que recalcula precios y total; el pago se coordina
+     aparte (contra entrega o enlace de pago que envía el vendedor).
    ===================================================================== */
 window.Brava = window.Brava || {};
 
@@ -135,7 +136,7 @@ window.Brava = window.Brava || {};
     irA(1);
   };
 
-  function confirmar(e) {
+  async function confirmar(e) {
     e.preventDefault();
     if (enviando) return;                   // evita doble envío
     // Enter dentro de un campo de los pasos 1 o 2 avanza de paso, no confirma.
@@ -144,36 +145,60 @@ window.Brava = window.Brava || {};
     enviando = true;
     const boton = $('co-confirmar');
     boton.disabled = true;
-    boton.textContent = 'Procesando demostración…';
+    boton.setAttribute('aria-busy', 'true');
+    $('co-error').textContent = '';
 
     const entrega = C.metodosEntrega.find((m) => m.id === radio('entrega'));
     const pago = C.metodosPago.find((m) => m.id === radio('pago'));
-    const total = B.carrito.total(entrega.id);
+    const recoger = entrega.id === 'recoger';
+    const pedido = {
+      cliente: { nombre: valor('co-nombre'), correo: valor('co-correo'), telefono: valor('co-telefono') },
+      entrega: { id: entrega.id, nombre: entrega.nombre, direccion: recoger ? '' : valor('co-direccion'),
+        ciudad: recoger ? '' : valor('co-ciudad'), departamento: recoger ? '' : valor('co-departamento') },
+      pago: { id: pago.id, nombre: pago.nombre },
+      items: B.carrito.lineas().map((l) => {
+        const p = B.producto(l.id);
+        return { id: l.id, nombre: p.nombre, color: l.color, colorNombre: B.color(l.color).nombre, talla: l.talla, cantidad: l.cantidad, precio: p.precio };
+      }),
+      subtotal: B.carrito.subtotal(),
+      envio: B.carrito.envio(entrega.id),
+      total: B.carrito.total(entrega.id)
+    };
     const unidades = B.carrito.cantidadTotal();
-    const referencia = `BRV-DEMO-${String(Math.floor(1000 + Math.random() * 9000))}`;
 
-    setTimeout(() => {
-      $('cf-referencia').textContent = referencia;
-      $('cf-nombre').textContent = valor('co-nombre').split(/\s+/)[0];
-      $('cf-detalle').textContent = `${unidades} ${unidades === 1 ? 'prenda' : 'prendas'} · ${entrega.nombre} · ${pago.nombre} · Total simulado ${B.cop(total)}`;
+    try {
+      // Demostración: se guarda en este navegador. Conectado: Supabase recalcula precios y total.
+      const r = await B.fuente.crearPedido(pedido);
+      const total = r && r.total != null ? r.total : pedido.total;
+      $('cf-referencia').textContent = `#${r.id}`;
+      $('cf-nombre').textContent = pedido.cliente.nombre.split(/\s+/)[0];
+      $('cf-detalle').textContent = `${unidades} ${unidades === 1 ? 'prenda' : 'prendas'} · ${entrega.nombre} · ${pago.nombre} · Total ${B.cop(total)} (sin cobrar)`;
       $('checkout-form').hidden = true;
       $('checkout-pasos').hidden = true;
       $('checkout-resumen').hidden = true;
       $('checkout-confirmacion').hidden = false;
       $('checkout-confirmacion').focus();
-      // Se vacía el carrito y se borran los datos escritos: nada queda guardado.
+      // Se vacía el carrito y se borra el formulario.
       B.carrito.vaciar();
       $('checkout-form').reset();
       document.querySelectorAll('#checkout-form [aria-invalid]').forEach((c) => c.setAttribute('aria-invalid', 'false'));
       document.querySelectorAll('#checkout-form .campo__error').forEach((p) => { p.textContent = ''; });
       alternarDireccion();
+    } catch (err) {
+      $('co-error').textContent = `No se pudo registrar el pedido: ${err.message}`;
+      $('co-error').focus();
+    } finally {
+      enviando = false;
       boton.disabled = false;
-      boton.textContent = 'Confirmar pedido de demostración';
-    }, B.reducirMovimiento ? 0 : 600);
+      boton.removeAttribute('aria-busy');
+    }
   }
 
   /* ---------- Montaje ---------- */
-  document.addEventListener('DOMContentLoaded', () => {
+  document.addEventListener('DOMContentLoaded', () => B.fuente.listo.then(() => {
+    // Textos según el modo: demostración (solo este navegador) o conectado (pedido real, sin cobro).
+    const modo = B.fuente.modo === 'real' ? 'real' : 'demo';
+    document.querySelectorAll('[data-solo]').forEach((n) => { n.hidden = n.dataset.solo !== modo; });
     const select = $('co-departamento');
     select.append(...TIENDA.departamentos.map((d) => B.el('option', { value: d }, d)));
 
@@ -203,5 +228,5 @@ window.Brava = window.Brava || {};
       $('tienda').scrollIntoView({ behavior: B.reducirMovimiento ? 'auto' : 'smooth' });
     });
     B.escuchar('carrito', () => { if ($('panel-checkout').open && !$('checkout-resumen').hidden) resumen(); });
-  });
+  }));
 })();

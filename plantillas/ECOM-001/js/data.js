@@ -17,6 +17,11 @@ const TIENDA = {
     claveCarrito: 'brava-carrito',    // nombres en localStorage
     claveFavoritos: 'brava-favoritos',
     cantidadMaxima: 10,               // máximo por línea del carrito
+    // Base de datos (opcional). Vacío = MODO DEMOSTRACIÓN: el panel y los pedidos
+    // funcionan solo en este navegador. Para pedidos reales ver GUIA-SUPABASE.md.
+    supabase: { url: '', anonKey: '' },
+    // Acceso al panel en modo demostración (NO es seguridad real: solo para enseñar).
+    panelDemo: { correo: 'demo@brava.example', clave: 'demo1234' },
     envioGratisDesde: 250000,         // umbral demostrativo; aplica a los métodos con gratisConUmbral: true
     diasCambio: 30,                   // días para cambios (se muestra en detalle y condiciones)
     metodosEntrega: [

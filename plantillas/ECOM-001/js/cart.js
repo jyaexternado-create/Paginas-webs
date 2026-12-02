@@ -31,7 +31,7 @@ window.Brava = window.Brava || {};
         cantidad: Math.min(Math.max(1, Math.floor(Number(l.cantidad)) || 1), MAX) }));
   };
   const claveDe = (id, color, talla) => `${id}|${color}|${talla}`;
-  let lineas = cargar();
+  let lineas = [];
 
   const persistir = () => { B.guardar(C.claveCarrito, lineas); B.emitir('carrito', lineas); };
   // Si el carrito cambia en otra pestaña, esta se actualiza.
@@ -65,6 +65,11 @@ window.Brava = window.Brava || {};
       if (!p.tallas.includes(talla)) return { ok: false, mensaje: 'Elige una talla.' };
       const clave = claveDe(id, color, talla);
       const existente = lineas.find((l) => l.clave === clave);
+      // Si el vendedor definió unidades disponibles, no se puede pedir más de eso.
+      if (p.existencias != null) {
+        const enCarrito = lineas.filter((l) => l.id === id).reduce((s, l) => s + l.cantidad, 0);
+        if (enCarrito + cantidad > p.existencias) return { ok: false, mensaje: `Solo quedan ${p.existencias} unidades de ${p.nombre}.` };
+      }
       if (existente) {
         const nueva = Math.min(existente.cantidad + cantidad, MAX);
         const tope = nueva === MAX && existente.cantidad + cantidad > MAX;
@@ -170,5 +175,6 @@ window.Brava = window.Brava || {};
     render();
   }
 
-  document.addEventListener('DOMContentLoaded', iniciar);
+  // Espera a que la fuente de datos (data.js o Supabase) tenga los productos.
+  document.addEventListener('DOMContentLoaded', () => B.fuente.listo.then(() => { lineas = cargar(); iniciar(); }));
 })();

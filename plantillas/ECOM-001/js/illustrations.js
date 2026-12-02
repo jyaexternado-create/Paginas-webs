@@ -115,7 +115,15 @@ window.Brava = window.Brava || {};
    * @param {string} claveColor clave del color (por defecto el primero)
    * @param {string} vista 'frente' | 'espalda' | 'detalle'
    */
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // Solo se aceptan fotos propias: archivos del sitio, https o imágenes subidas desde el panel.
+  const fotoValida = (u) => typeof u === 'string' && /^(https:\/\/[^\s"'<>]+|assets\/[\w./-]+|data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+)$/.test(u);
+
   B.ilustracion = (p, claveColor, vista = 'frente') => {
+    // Si el vendedor subió una foto, se usa en lugar del dibujo (la vista "detalle" la amplía).
+    if (fotoValida(p.imagen)) {
+      return `<span class="foto-caja"><img class="foto-producto${vista === 'detalle' ? ' foto-producto--detalle' : ''}" src="${esc(p.imagen)}" alt="${esc(`${p.nombre}, vista ${vista}`)}" loading="lazy" decoding="async"></span>`;
+    }
     const id = ++contador;
     const base = valido(B.color(claveColor || p.colores[0]).hex);
     const oscuro = luz(base) < 0.45;
@@ -136,7 +144,7 @@ window.Brava = window.Brava || {};
     } else {
       cuerpo = accesorio(p.tipo, base, sombra, tinta, borde);
     }
-    return `<svg viewBox="${caja}" role="img" aria-label="${titulo}" xmlns="http://www.w3.org/2000/svg">
+    return `<svg viewBox="${caja}" role="img" aria-label="${esc(titulo)}" xmlns="http://www.w3.org/2000/svg">
       <defs><linearGradient id="t${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".6" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity=".18"/></linearGradient></defs>
       <ellipse cx="200" cy="430" rx="150" ry="10" fill="#211C25" opacity=".12"/>${cuerpo}</svg>`;
   };

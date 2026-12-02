@@ -1,21 +1,22 @@
-# Ficha técnica · ECOM-001 (versión final auditada)
+# Ficha técnica · ECOM-001 (versión auditada + panel del vendedor)
 
 | Campo | Valor |
 |---|---|
 | Código | ECOM-001 |
-| Tipo | Tienda virtual de moda (catálogo, carrito, favoritos y compra demostrativa) |
+| Tipo | Tienda virtual de moda (catálogo, carrito, favoritos, compra en 3 pasos) con panel del vendedor |
 | Marca de ejemplo | BRAVA Studio (ficticia) |
-| Tecnología | HTML5, CSS3 y JavaScript sin librerías ni compilación |
+| Tecnología | HTML5, CSS3 y JavaScript sin compilación. Solo en modo conectado carga supabase-js 2.45.4 (jsDelivr) |
 | Alojamiento | Netlify (incluye `netlify.toml` y `404.html`) o cualquier hosting estático; también abre con doble clic |
 | Fuentes | Anton (títulos) y Archivo (texto) de Google Fonts, con respaldo Impact y system-ui |
 | Paleta | #211C25 ciruela · #F2EEE8 marfil · #B8D943 lima (acento) · #A69BA6 malva · #FFFFFF |
 | Imágenes | 0 fotografías. Prendas en SVG generado por código (15 siluetas, 5 estampados, 10 colores, 3 vistas). Imagen para redes propia (`og-brava.png`) |
-| Peso | ≈155 KB de código sin comprimir |
-| Configuración | Un solo archivo editable: `js/data.js` (marca, logo, datos legales, envíos, productos, tallas) |
-| Almacenamiento | localStorage: `brava-carrito` y `brava-favoritos`, validados al leerlos y sincronizados entre pestañas. No guarda datos personales |
-| Pagos | Ninguno. Métodos de pago solo ilustrativos |
-| Seguridad (Netlify) | CSP sin scripts externos, `nosniff`, `Referrer-Policy`, `Permissions-Policy` |
-| Pruebas | 101 de 101 comprobaciones automáticas (Chromium) a 375, 768, 1024 y 1280 px. Ver `INFORME-QA.md` |
+| Peso | ≈225 KB de código sin comprimir (tienda + panel) |
+| Configuración | Panel del vendedor (`/admin`) y `js/data.js` para valores iniciales, colores, categorías y la conexión a Supabase |
+| Base de datos (opcional) | Supabase: tablas `productos`, `ajustes`, `pedidos`, `vendedores`; permisos por filas; función `crear_pedido` que recalcula precios en el servidor; fotos en Storage. Todo en `supabase.sql` |
+| Almacenamiento en el navegador | `brava-carrito` y `brava-favoritos`. En modo demostración también `brava-demo-tienda` (cambios del panel) y `brava-demo-pedidos` (pedidos de prueba, incluidos los datos que se escriban en el checkout, solo en ese navegador) |
+| Pagos | Ninguno. Ni en modo conectado: el pedido se registra sin cobro y el pago se coordina aparte |
+| Seguridad (Netlify) | CSP que solo permite scripts propios, jsDelivr y `*.supabase.co`; `nosniff`, `Referrer-Policy`, `Permissions-Policy`; `/admin` con `noindex` y sin caché |
+| Pruebas | Tienda 107/107, panel 45/45, modo conectado con cliente simulado 19/19 y SQL en PostgreSQL local. No se probó contra un proyecto real de Supabase. Ver `INFORME-QA.md` |
 
 ## Funciones
 
@@ -41,17 +42,24 @@
   - Subtotal, envío estándar o gratis, total y barra de envío gratis.
   - Vaciar con doble confirmación.
   - Favoritos con vista vacía y llena.
-- **Checkout demostrativo en 3 pasos**
-  - Datos, entrega y «Revisa y paga» con botones Editar.
+- **Checkout en 3 pasos**
+  - Datos, entrega y «Revisa y confirma» con botones Editar.
   - Celular colombiano (acepta +57) y 33 departamentos.
   - Recoger en tienda.
   - Envío gratis solo para el método estándar.
   - Aceptación obligatoria y protección contra doble envío.
-  - Confirmación con referencia `BRV-DEMO-####` que aclara que no hubo pago ni pedido.
+  - Demostración: confirmación que aclara que no hubo pago y que el pedido de prueba quedó solo en ese navegador.
+  - Conectado: «Recibimos tu pedido» con número (#1001…), sin cobro; si falta existencia, avisa sin borrar el formulario.
 - **Contenido adicional**
   - Sección Nosotros y newsletter demostrativo.
   - Pie con colecciones, contacto, redes y enlaces legales.
   - Páginas legales que se rellenan con `data.js`.
+
+- **Panel del vendedor** (`admin.html` / `/admin`)
+  - Entrada con correo y contraseña (Supabase) o clave de demostración, con rótulo visible del modo.
+  - Pedidos: resumen, filtro por estado, búsqueda, estado, pagado, notas internas, WhatsApp al cliente, imprimir, exportar CSV.
+  - Productos: crear, editar, precio anterior, existencias, tallas, colores, foto, etiquetas, ocultar, eliminar; vista previa en vivo.
+  - Datos de la tienda: marca, logo, portada, contacto, datos legales, envío gratis, días de cambio, métodos de entrega y pago.
 
 ## Accesibilidad
 
